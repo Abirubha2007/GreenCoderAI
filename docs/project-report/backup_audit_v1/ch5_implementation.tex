@@ -1,0 +1,153 @@
+\chapterdivider{Implementation}
+
+\chapter{Implementation}
+
+\section{System Architecture}
+The technical architecture of the \textbf{ReCodeX} platform is structured across four decoupled tiers: the client presentation tier, API application gateway, internal analysis and proof services, and external sandboxed execution and AI infrastructure. Bidirectional data flows coordinate interactive UI components, compiler runtimes, and proof verification pipelines.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  node distance=1.2cm and 1.5cm,
+  box/.style={rectangle, draw=black!70, fill=black!3, rounded corners=3pt, thick, align=center, inner sep=6pt, font=\footnotesize},
+  extbox/.style={rectangle, draw=codeblue!80, fill=blue!3, rounded corners=3pt, thick, align=center, inner sep=6pt, font=\footnotesize},
+  groupbox/.style={rectangle, draw=black!40, dashed, rounded corners=5pt, inner sep=10pt},
+  arr/.style={-{Stealth[scale=1.0]}, thick, draw=black!70}
+]
+
+% Client Tier
+\node[box, fill=green!5] (client) {\textbf{Client Presentation Layer (React 19 + TypeScript)}\\Monaco Editor $\cdot$ Monaco DiffEditor $\cdot$ Recharts\\Playground $\cdot$ Analysis $\cdot$ Green Diff $\cdot$ Proof Report};
+
+% API Gateway
+\node[box, below=1.0cm of client, fill=orange!5] (gateway) {\textbf{FastAPI Application Gateway (Python 3.14)}\\CORS Middleware $\cdot$ Request-ID Tracking $\cdot$ Error Handlers\\Route Controllers (\texttt{/execute}, \texttt{/analyze}, \texttt{/compare}, \texttt{/proof})};
+
+% Services Tier
+\node[box, below left=1.2cm and -0.8cm of gateway] (analyzer) {\textbf{AST Analysis Engine}\\Python \texttt{ast} Visitor\\Loop \& I/O Complexity};
+\node[box, below=1.2cm of gateway] (greenscore) {\textbf{Green Score Engine}\\Explainable 0--100 Index\\Correctness \& Profiling};
+\node[box, below right=1.2cm and -0.8cm of gateway] (proofsvc) {\textbf{Proof Service Engine}\\SHA-256 Digest Hashes\\Standalone HTML Certificates};
+
+% External Tier
+\node[extbox, below=1.2cm of greenscore] (external) {\textbf{External Execution \& AI Cloud Infrastructure}\\OnlineCompiler.io / Judge0 CE (Sandbox Execution) $\cdot$ Groq Cloud (Llama 3 Inference)};
+
+% Connections
+\draw[arr] (client) -- node[right, font=\scriptsize] {REST / JSON API} (gateway);
+\draw[arr] (gateway) -- (analyzer);
+\draw[arr] (gateway) -- (greenscore);
+\draw[arr] (gateway) -- (proofsvc);
+\draw[arr] (gateway) -- (external);
+\draw[arr] (proofsvc) -- (external);
+
+\end{tikzpicture}
+\caption{ReCodeX System Architecture Diagram}
+\label{fig:arch}
+\end{figure}
+
+As illustrated in Figure \ref{fig:arch}, user interactions in the Monaco editor transmit structured payloads to the FastAPI gateway. The gateway routes requests to the deterministic AST analysis engine, the isolated execution sandbox, and the Groq AI service. Candidate proposals pass through the Green Diff comparator, which executes both programs against identical inputs and produces tamper-evident Proof Reports.
+
+\section{Modules Used}
+Table 5.1 catalogs the primary production modules across the frontend and backend repositories, their source code filepaths, and their architectural responsibilities.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|p{4.5cm}|p{9.5cm}|}
+\hline
+\textbf{Module Filepath} & \textbf{Architectural Scope and Implementation Responsibility} \\ \hline
+\texttt{server/app/main.py} & FastAPI application initialization, CORS configuration, request UUID generation, and global exception handlers. \\ \hline
+\texttt{server/app/core/config.py} & Centralized Pydantic application settings, environment variable bindings, and execution provider keys. \\ \hline
+\texttt{server/app/services/} \texttt{analysis\_service.py} & AST-based syntax tree visitor detecting nested loops, unbuffered concatenations, recursion risks, and unsafe C/C++ primitives. \\ \hline
+\texttt{server/app/services/} \texttt{execution\_service.py} & Isolated multi-language code runner with Judge0/OnlineCompiler integration, timeout clamps, and output formatting. \\ \hline
+\texttt{server/app/services/} \texttt{groq\_service.py} & Groq Llama 3 LLM client with structured JSON parsing, deterministic temperature control (0.2), and prompt sanitization. \\ \hline
+\texttt{server/app/services/} \texttt{proof\_service.py} & Proof-Carrying Optimization (PCO) engine, SHA-256 fingerprinting, verification assertions, and standalone HTML certificate compilation. \\ \hline
+\texttt{client/src/pages/} \texttt{PlaygroundPage.tsx} & Monaco code editor interface with multi-language selector, stdin stream input tab, and real-time execution console. \\ \hline
+\texttt{client/src/pages/} \texttt{GreenDiffPage.tsx} & Dual-Monaco side-by-side diff editor, test case runner, output equivalence check, and link to Proof Report. \\ \hline
+\texttt{client/src/pages/} \texttt{ProofReportPage.tsx} & Dedicated proof audit view, SHA-256 evidence table, runtime metric cards, and standalone HTML certificate exporter. \\ \hline
+\end{tabular}
+\caption*{Table 5.1: System Modules and Source Code Implementation Mapping}
+\end{table}
+
+\section{Modules Description and Detailed Engineering Logic}
+
+\subsection{Deterministic AST Static Analysis Engine}
+The static analysis engine inspects Python and C/C++ source code before execution to detect anti-patterns. For Python code, the module parses source text into an Abstract Syntax Tree using Python's native \texttt{ast} parser:
+\begin{equation}
+T_{\text{ast}} = \text{parse}(C_{\text{source}})
+\end{equation}
+A specialized \texttt{NodeVisitor} traverses $T_{\text{ast}}$ and checks for computational complexity hazards:
+\begin{enumerate}
+  \item \textbf{Nested Loops:} The visitor maintains a loop-depth stack. When loop depth $d \ge 2$, it flags rule \texttt{PY001} with estimated $O(n^d)$ time complexity:
+  \begin{equation}
+  \text{Depth}(\text{node}) = \sum_{p \in \text{Ancestors}(\text{node})} \mathbf{1}_{\{p \in \{\text{For}, \text{While}\}\}}
+  \end{equation}
+  \item \textbf{String Concatenation in Loops:} Detecting \texttt{AugAssign} with addition (\texttt{+=}) on string identifiers inside loops, which triggers quadratic memory reallocations.
+  \item \textbf{Recursion Hazards:} Tracking recursive self-calls lacking explicit base-case termination guards.
+\end{enumerate}
+
+\subsection{Multi-Language Sandbox Execution Engine}
+The execution service guarantees zero in-process execution risk by delegating user code to isolated containerized workers (Judge0 CE and OnlineCompiler.io). Code execution is bounded by strict wall-clock timeout and memory constraints:
+\begin{equation}
+\Delta t_{\text{exec}} \le T_{\text{limit}} \quad (T_{\text{limit}} = 5.0\text{ s})
+\end{equation}
+Output streams are monitored during collection; if cumulative standard output exceeds 64~KB, the stream is clamped to prevent client buffer exhaustion:
+\begin{equation}
+\text{len}(S_{\text{stdout}}) \le M_{\text{stream}} \quad (M_{\text{stream}} = 65,536\text{ bytes})
+\end{equation}
+
+\subsection{Groq AI Intelligent Candidate Generation}
+To generate optimized candidate implementations, ReCodeX interfaces with Groq cloud inference using Llama 3 models. To avoid non-deterministic outputs, inference parameters are tightly calibrated:
+\begin{equation}
+P_{\text{inference}} = \{\text{model} = \text{llama-3.3-70b-versatile}, \; \text{temperature} = 0.2, \; \text{top\_p} = 0.9\}
+\end{equation}
+Prompts enforce strict JSON-only schemas containing the candidate code, theoretical complexity rationale, and potential behavioral limitations.
+
+\subsection{Deterministic Green Diff Verification Harness}
+The Green Diff verification engine takes the original user implementation $C_{\text{orig}}$ and the candidate implementation $C_{\text{cand}}$ and subjects both to identical test case inputs $I = \{i_1, i_2, \dots, i_k\}$ in the sandbox.
+
+Functional correctness is verified if and only if stdout streams match identically:
+\begin{equation}
+\text{CorrectnessVerified} = \bigwedge_{j=1}^{k} \left( \text{Normalize}(O_{\text{orig}}(i_j)) == \text{Normalize}(O_{\text{cand}}(i_j)) \right)
+\end{equation}
+Execution duration and memory consumption deltas are computed empirically:
+\begin{equation}
+\Delta t = t_{\text{cand}} - t_{\text{orig}}, \qquad \Delta M = M_{\text{cand}} - M_{\text{orig}}
+\end{equation}
+A candidate is classified as an \textbf{Improvement} if $\text{CorrectnessVerified} = \text{True}$ and $\Delta t < 0$, or a \textbf{Regression} if $\Delta t > 0$.
+
+\subsection{Explainable Multi-Factor Green Score Algorithm}
+The Green Score provides a transparent, explainable 0--100 rating of software quality, never fabricating synthetic values for missing metrics. It is calculated as an empirical linear combination of four documented sub-scores:
+\begin{equation}
+S_{\text{green}} = w_{\text{alg}} \cdot S_{\text{alg}} + w_{\text{mem}} \cdot S_{\text{mem}} + w_{\text{time}} \cdot S_{\text{time}} + w_{\text{qual}} \cdot S_{\text{qual}}
+\end{equation}
+where component weights are strictly calibrated as:
+\begin{equation}
+w_{\text{alg}} = 0.35, \quad w_{\text{mem}} = 0.25, \quad w_{\text{time}} = 0.25, \quad w_{\text{qual}} = 0.15
+\end{equation}
+Each sub-score is explicitly derived from runtime profiling and deterministic static analysis:
+\begin{itemize}
+  \item $S_{\text{alg}}$ (\textbf{Algorithmic Efficiency}, 35\%): Mapped from estimated Big-O time complexity ($O(1) \mapsto 100$, $O(\log n) \mapsto 90$, $O(n) \mapsto 75$, $O(n \log n) \mapsto 60$, $O(n^2) \mapsto 35$, $O(n^3) \mapsto 15$, $O(2^n) \mapsto 5$).
+  \item $S_{\text{mem}}$ (\textbf{Memory Efficiency}, 25\%): Computed via linear scaling against peak resident memory $M$ (in KB):
+  \begin{equation}
+  S_{\text{mem}} = \max\left(0, 100 - \frac{M}{100{,}000} \times 100\right)
+  \end{equation}
+  \item $S_{\text{time}}$ (\textbf{Runtime Performance}, 25\%): Scaled against wall-clock duration $t$ (in seconds), with $t < 0.01\text{ s} \mapsto 100$ and $t > 5.0\text{ s} \mapsto 0$:
+  \begin{equation}
+  S_{\text{time}} = \max\left(0, 100 - \frac{t}{5.0} \times 100\right)
+  \end{equation}
+  \item $S_{\text{qual}}$ (\textbf{Static Code Quality}, 15\%): Baseline score of 100 penalized by AST finding severity weights:
+  \begin{equation}
+  S_{\text{qual}} = \max\left(0, 100 - \sum_{f \in \text{Findings}} P(\text{severity}(f))\right)
+  \end{equation}
+  where $P(\text{error}) = 20$, $P(\text{warning}) = 8$, and $P(\text{info}) = 2$.
+\end{itemize}
+
+\subsection{Proof-Carrying Optimization (PCO) Evidence Generator}
+The proof engine constructs a tamper-evident cryptographic record of the verification event. Each proof bundle contains:
+\begin{enumerate}
+  \item \textbf{Source Fingerprints:} Cryptographic SHA-256 digests computed directly over canonical source bytes:
+  \begin{equation}
+  H_{\text{orig}} = \text{SHA-256}(C_{\text{orig}}), \qquad H_{\text{cand}} = \text{SHA-256}(C_{\text{cand}})
+  \end{equation}
+  \item \textbf{Execution Telemetry:} Exit codes, wall-clock durations, peak memory usage, and truncated stdout samples from the isolated sandbox.
+  \item \textbf{Credential Scrubbing:} Automated regex scrubbing eliminating any sensitive tokens matching patterns such as \texttt{sk-[a-zA-Z0-9]+}, \texttt{GROQ\_API\_KEY}, or database connection URLs.
+  \item \textbf{Standalone HTML Certificate:} Self-contained HTML document with embedded CSS, cryptographic hashes, and verification badges, downloadable for offline compliance auditing.
+\end{enumerate}

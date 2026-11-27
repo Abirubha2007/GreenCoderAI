@@ -9,7 +9,7 @@ from app.services.analysis_service import analyze_code
 from app.services.complexity_service import estimate_complexity
 
 router = APIRouter(tags=["analysis"])
-logger = logging.getLogger("recodex.routes.analyze")
+logger = logging.getLogger("greencoder.routes.analyze")
 
 
 @router.post("/analyze", response_model=AnalyzeResponse)

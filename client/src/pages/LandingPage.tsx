@@ -1,6 +1,7 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Play, BarChart2, GitCompare, ArrowRight, Code2, Gauge, FileCheck, Shield, TrendingUp, Brain } from 'lucide-react';
-import { ReCodeXLogo } from '@/components/layout/ReCodeXLogo';
+import { GreenCoderLogo } from '@/components/layout/GreenCoderLogo';
 
 const FEATURES = [
   {
@@ -38,11 +39,15 @@ const FEATURES = [
 export function LandingPage() {
   const navigate = useNavigate();
 
+  useEffect(() => {
+    document.title = 'Green Coder AI – Write. Run. Optimize. Evolve.';
+  }, []);
+
   return (
     <div className="landing">
       {/* ── Nav ─────────────────────────────────────────────────────── */}
       <header className="landing-nav">
-        <ReCodeXLogo wordmark iconSize={32} />
+        <GreenCoderLogo wordmark iconSize={32} />
 
         <nav className="flex gap-2 items-center">
           <button
@@ -82,7 +87,7 @@ export function LandingPage() {
           <span className="accent">verifies before it trusts</span>
         </h1>
         <p className="hero-desc">
-          ReCodeX combines a Monaco-powered playground, secure code execution, deterministic
+          Green Coder AI combines a Monaco-powered playground, secure code execution, deterministic
           static analysis, and Groq AI&nbsp;— but never accepts an optimization until it's been
           run through identical test inputs and proven correct.
         </p>
@@ -111,7 +116,7 @@ export function LandingPage() {
 
       {/* ── Footer ───────────────────────────────────────────────────── */}
       <footer className="landing-footer">
-        <ReCodeXLogo wordmark iconSize={24} />
+        <GreenCoderLogo wordmark iconSize={24} />
         <div className="flex gap-3">
           <button className="btn btn-ghost btn-sm" onClick={() => navigate('/playground')}>
             <Code2 size={13} /> Playground
@@ -129,7 +134,7 @@ export function LandingPage() {
             <Gauge size={13} /> Benchmark
           </button>
         </div>
-        <span className="text-xs text-muted">© 2024 ReCodeX. MVP — stateless.</span>
+        <span className="text-xs text-muted">© 2024 Green Coder AI. MVP — stateless.</span>
       </footer>
     </div>
   );

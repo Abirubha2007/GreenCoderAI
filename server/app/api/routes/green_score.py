@@ -8,7 +8,7 @@ from app.schemas import GreenScoreRequest, GreenScoreResponse
 from app.services.green_score_service import calculate_green_score
 
 router = APIRouter(tags=["green-score"])
-logger = logging.getLogger("recodex.routes.green_score")
+logger = logging.getLogger("greencoder.routes.green_score")
 
 
 @router.post("/green-score", response_model=GreenScoreResponse)

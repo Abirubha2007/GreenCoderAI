@@ -1,5 +1,5 @@
 {
-  "name": "recodex-client",
+  "name": "green-coder-ai-client",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -32,6 +32,7 @@
     "@vitejs/plugin-react": "^4.3.3",
     "eslint": "^9.13.0",
     "jsdom": "^25.0.1",
+    "puppeteer-core": "^25.16.0",
     "typescript": "^5.6.3",
     "vite": "^6.0.1",
     "vitest": "^2.1.9"

@@ -15,7 +15,7 @@ from app.schemas import CompareResponse, VersionResult
 from app.services.execution_service import execute_code
 from app.services.proof_service import generate_proof_report
 
-logger = logging.getLogger("recodex.compare")
+logger = logging.getLogger("greencoder.compare")
 
 
 async def compare_versions(

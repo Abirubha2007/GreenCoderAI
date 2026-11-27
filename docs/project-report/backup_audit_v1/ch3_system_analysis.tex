@@ -1,0 +1,56 @@
+\chapterdivider{System Analysis}
+
+\chapter{System Analysis}
+
+\section{Existing System}
+In contemporary software development practices, developers rely on fragmented toolchains for writing, optimizing, and evaluating code. When seeking to optimize a slow algorithm or refactor complex code, engineers typically switch between consumer generative AI chat interfaces (e.g., ChatGPT, Claude), general-purpose online code compilers (e.g., Replit, Programiz, Compiler Explorer), and command-line linters. 
+
+This disconnected workflow presents severe operational challenges:
+\begin{enumerate}
+  \item \textbf{Context-Free Code Hallucination:} Generative AI interfaces lack awareness of target compiler versions, memory bounds, or execution sandboxes. They frequently output syntactically valid code that fails at runtime due to unsupported language features or missing standard library headers.
+  \item \textbf{Manual and Error-Prone Verification:} Developers must manually copy code back and forth between chat windows and code editors, construct ad-hoc test inputs, execute both versions separately, and visually inspect console outputs to confirm equivalence.
+  \item \textbf{Unreliable Execution Metrics:} Browser-based playgrounds often execute JavaScript or WebAssembly within the client thread, failing to provide true native sandbox profiling of CPU duration and operating system memory consumption.
+  \item \textbf{Absence of Verification Audit Trails:} Once an optimization is adopted, there is no immutable or verifiable evidence showing that it was executed against identical test cases, proved functionally identical, and demonstrated genuine performance gains.
+\end{enumerate}
+
+\section{Existing System Disadvantages}
+A deep architectural audit reveals several critical vulnerabilities in the traditional developer workflow:
+\begin{enumerate}
+  \item \textbf{Risk of Silent Functional Regressions:} Without automated dual-execution testing across identical inputs, AI optimizations frequently break edge-case logic (e.g., empty arrays, negative integers, single-element collections), introducing regression bugs that escape into production.
+  \item \textbf{In-Process Execution Security Hazards:} Many lightweight online editors compile code in-process or on unhardened shared servers, exposing host infrastructure to fork bombs, arbitrary filesystem traversal, and memory exhaustion attacks.
+  \item \textbf{Lack of Objective Green Metrics:} Existing tools measure code quality through subjective linters or raw lines of code, lacking an explainable scoring index that rewards algorithmic efficiency and resource conservation.
+  \item \textbf{Credential Leakage in AI Prompts:} Developers frequently paste proprietary snippets containing API keys or environment variables into public AI chat windows, leading to unauthorized credential exposure.
+\end{enumerate}
+
+\section{Proposed System}
+The proposed \textbf{ReCodeX} platform eliminates these vulnerabilities by establishing a unified, reactive coding and verification architecture. 
+
+The platform is structured across five synchronized engineering pillars:
+\begin{enumerate}
+  \item \textbf{Reactive Monaco-Powered Playground:} A single-page web client built on React 19, TypeScript, and Vite 6 integrating Microsoft's Monaco Editor with syntax highlighting, stdin streaming, and dark-mode aesthetics.
+  \item \textbf{Isolated Sandbox Execution Engine:} A secure backend execution service delegating code runs to isolated Judge0 CE and OnlineCompiler.io runtimes, enforcing strict 5.0-second timeouts and output buffer clamping.
+  \item \textbf{Deterministic AST Analysis Engine:} An automated syntax inspection service that parses code into Abstract Syntax Trees, detecting nested loop bottlenecks ($O(n^2)$, $O(n^3)$), unbuffered I/O, recursion hazards, and unsafe functions before compilation.
+  \item \textbf{Deterministic Green Diff Verification Harness:} A dual-execution comparison pipeline that feeds identical test vectors to original and candidate code, enforcing output equivalence and computing duration and memory deltas.
+  \item \textbf{Proof-Carrying Optimization (PCO) Audit Engine:} A cryptographic reporting system that generates SHA-256 source digests, scrubs credentials, and exports standalone HTML certificates and JSON evidence bundles.
+\end{enumerate}
+
+\section{Proposed System Advantages and Comparison Matrix}
+ReCodeX delivers measurable improvements across development velocity, code safety, and algorithmic rigor. Table 3.1 details a feature-by-feature comparison between traditional developer workflows and ReCodeX.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|p{3.0cm}|p{5.5cm}|p{6.0cm}|}
+\hline
+\textbf{Dimension / Feature} & \textbf{Traditional Developer Tools (ChatGPT / Web Compilers)} & \textbf{Proposed ReCodeX Architecture} \\ \hline
+\textbf{Code Editing Experience} & Generic textarea or basic web editor without language services. & Monaco Editor core with multi-language highlighting and responsive layout. \\ \hline
+\textbf{Execution Sandbox} & Unisolated local execution or client-side WebAssembly emulation. & Isolated Judge0 / OnlineCompiler containerized sandbox with 5.0s timeout. \\ \hline
+\textbf{Static Code Analysis} & None, or external manual command-line linter execution. & Native deterministic AST inspection for nested loops, recursion, and unsafe I/O. \\ \hline
+\textbf{Candidate Verification} & Manual visual inspection of separate console outputs. & Automated deterministic Green Diff with bitwise output equality checks. \\ \hline
+\textbf{Performance Delta} & Subjective theoretical assertions (``faster complexity''). & Empirical wall-clock duration ($\Delta t$) and memory consumption ($\Delta M$) profiling. \\ \hline
+\textbf{Quality Metric} & Arbitrary or opaque lint score without component transparency. & Explainable 0--100 Green Score based on documented AST, test, and runtime metrics. \\ \hline
+\textbf{Proof Certification} & No audit trail; untrusted manual code sharing. & Cryptographic SHA-256 proof certificates exported as standalone HTML/JSON. \\ \hline
+\textbf{Credential Protection} & Prompts sent with potential secrets exposed to LLMs. & Automated secret redaction regex filtering API keys, tokens, and credentials. \\ \hline
+\end{tabular}
+\caption*{Table 3.1: Comparative Analysis: Traditional Tools vs. ReCodeX}
+\end{table}

@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { Gauge, Play, Plus, Trash2, AlertTriangle } from 'lucide-react';
 import { api } from '@/services/api';
@@ -12,6 +12,10 @@ export function BenchmarkPage() {
   const [result, setResult] = useState<BenchmarkResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = 'Green Coder AI – Benchmark';
+  }, []);
 
   const addInput = () => {
     if (inputs.length < 10) setInputs(i => [...i, '']);

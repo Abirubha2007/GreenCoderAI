@@ -1,0 +1,41 @@
+\chapterdivider{Feasibility Study}
+
+\chapter{Feasibility Study}
+
+\section{Feasibility Analysis}
+
+\subsection{Technical Feasibility}
+The technical feasibility of the ReCodeX platform was assessed through functional validation of its open-source components, asynchronous event architecture, and cloud infrastructure:
+\begin{itemize}
+  \item \textbf{Frontend Presentation Tier:} The single-page client leverages React 19 and Vite 6, providing sub-millisecond hot module replacement, highly optimized virtual DOM rendering, and native integration with Microsoft's Monaco Editor engine.
+  \item \textbf{Application Runtime \& Asynchronous Concurrency:} The backend operates on Python 3.14 and FastAPI. Utilizing the Starlette ASGI toolkit and asynchronous asyncio event loops, the gateway coordinates concurrent execution requests without blocking web server worker threads.
+  \item \textbf{Isolated Sandbox Delegation:} By delegating code execution to containerized remote sandbox instances (Judge0 CE and OnlineCompiler.io), the host server incurs negligible CPU overhead during compilation, eliminating local fork bomb and denial-of-service risks.
+  \item \textbf{High-Speed AI Inference:} Groq cloud inference utilizes custom Language Processing Units (LPUs), delivering Llama 3 token generation at over 300 tokens per second with typical response latencies below 1.5 seconds.
+\end{itemize}
+
+\subsection{Economic Feasibility}
+Economic feasibility was evaluated by analyzing open-source dependencies, free-tier cloud services, and production scaling expenditures:
+\begin{itemize}
+  \item \textbf{Zero Software Licensing Expenditure:} All core frameworks (React, FastAPI, Monaco Editor, Uvicorn, Pydantic, Vite) are licensed under permissive open-source licenses (MIT, Apache 2.0, BSD), eliminating institutional software licensing costs.
+  \item \textbf{Low-Cost Cloud Infrastructure:} In pilot operation, the platform can be hosted on developer cloud tiers: Vercel or Netlify for static frontend deployment, and a standard Linux cloud VM (e.g., AWS EC2 t3.micro or Render free tier) for the FastAPI gateway.
+  \item \textbf{Commercial Cost Comparison:} Commercial code assessment and enterprise AI review platforms (such as Codacy, SonarQube Enterprise, or HackerRank CodePair) require steep subscriptions ranging from \$1,200 to \$5,000 annually per team. ReCodeX provides a verifiable, self-hostable alternative at near-zero marginal cost.
+\end{itemize}
+
+\subsection{Operational Feasibility}
+Operational feasibility examines how seamlessly the platform integrates into real-world developer workflows:
+\begin{itemize}
+  \item \textbf{Zero Client Installation Barrier:} ReCodeX operates entirely inside any modern web browser without requiring local compiler installations, Python virtual environments, or browser extensions.
+  \item \textbf{Stateless Simplicity:} The MVP architecture is intentionally stateless, requiring no compulsory user registration or database setup for immediate code exploration.
+  \item \textbf{Portable Evidence Handover:} Exported HTML proof certificates can be shared directly via email, embedded in pull requests, or attached to academic lab assignments as self-contained verification evidence.
+\end{itemize}
+
+\section{Engineering Methodology and Agile DevOps Lifecycle}
+The platform was engineered following an Agile DevOps lifecycle structured across six iterative phases:
+\begin{enumerate}
+  \item \textbf{Requirements Engineering:} Identified the core vulnerability of unverified AI code generation and defined the \textit{verify before you trust} paradigm.
+  \item \textbf{Architecture \& Schema Design:} Formalized REST API specifications and Pydantic schemas for code execution, AST findings, Green Score indices, and Proof Reports.
+  \item \textbf{Sandbox \& Verification Implementation:} Developed the isolated execution runner, deterministic AST loop-depth analyzers, and dual-execution Green Diff comparators.
+  \item \textbf{User Interface Construction:} Built responsive React 19 dashboards with the Monaco Editor, dark/light aesthetics, and reactive diff views.
+  \item \textbf{Rigorous Regression Testing:} Executed 76 comprehensive automated unit and integration tests across Pytest and Vitest suites.
+  \item \textbf{Deployment \& Packaging:} Verified production builds using Vite bundlers and Uvicorn production servers.
+\end{enumerate}

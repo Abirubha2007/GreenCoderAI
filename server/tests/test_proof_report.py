@@ -262,4 +262,4 @@ async def test_compare_report_html_endpoint():
         assert resp.status_code == 200
         assert "text/html" in resp.headers["content-type"]
         assert "<!DOCTYPE html>" in resp.text
-        assert "ReCodeX Proof-Carrying Optimization Report" in resp.text
+        assert "Green Coder AI Proof-Carrying Optimization Report" in resp.text

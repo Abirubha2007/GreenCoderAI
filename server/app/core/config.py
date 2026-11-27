@@ -1,5 +1,5 @@
 """
-ReCodeX – Typed application settings.
+Green Coder AI – Typed application settings.
 
 Loads from the root .env file in development; production deployments
 override individual variables through the process environment.
@@ -17,12 +17,12 @@ from dotenv import load_dotenv
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-logger = logging.getLogger("recodex.config")
+logger = logging.getLogger("greencoder.config")
 
 # Resolve candidate locations for .env:
-# 1. Root repository directory: C:\Users\...\RecodeX\.env
+# 1. Root repository directory: <root>/.env
 _ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
-# 2. Server directory: C:\Users\...\RecodeX\server\.env
+# 2. Server directory: <root>/server/.env
 _SERVER_ENV = Path(__file__).resolve().parents[2] / ".env"
 # 3. Current working directory .env
 _CWD_ENV = Path.cwd() / ".env"

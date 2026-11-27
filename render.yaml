@@ -1,7 +1,7 @@
 services:
   # ── Backend API ──────────────────────────────────────────────────────────────
   - type: web
-    name: recodex-api
+    name: green-coder-ai-api
     runtime: python
     rootDir: server
     buildCommand: pip install -r requirements.txt
@@ -17,7 +17,7 @@ services:
       - key: GROQ_MODEL
         value: llama-3.3-70b-versatile
       - key: CORS_ORIGINS
-        value: '["https://recodex-client.onrender.com"]'
+        value: '["https://green-coder-ai-client.onrender.com"]'
       - key: EXECUTION_PROVIDER
         value: onlinecompiler
       - key: ONLINECOMPILER_BASE_URL
@@ -33,14 +33,14 @@ services:
 
   # ── Frontend static site ──────────────────────────────────────────────────────
   - type: web
-    name: recodex-client
+    name: green-coder-ai-client
     runtime: static
     rootDir: client
     buildCommand: npm ci --legacy-peer-deps && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://recodex-api.onrender.com
+        value: https://green-coder-ai-api.onrender.com
     headers:
       - path: /*
         name: Cache-Control

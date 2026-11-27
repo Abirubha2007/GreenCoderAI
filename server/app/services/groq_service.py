@@ -16,10 +16,10 @@ from groq import Groq, APIConnectionError, APIStatusError, APITimeoutError
 from app.core import config
 from app.schemas import OptimizationResult
 
-logger = logging.getLogger("recodex.groq")
+logger = logging.getLogger("greencoder.groq")
 
 _SYSTEM_PROMPT = (
-    "You are an expert software engineer assistant embedded in the ReCodeX platform. "
+    "You are an expert software engineer assistant embedded in the Green Coder AI platform. "
     "Your role is to analyze code, explain errors, suggest optimizations, and provide "
     "structured, accurate technical feedback. "
     "You must never execute, simulate, or claim to have run any code. "

@@ -23,7 +23,7 @@ from app.schemas import (
     GreenScoreResponse,
 )
 
-logger = logging.getLogger("recodex.green_score")
+logger = logging.getLogger("greencoder.green_score")
 
 WEIGHTS = {
     "algorithmic_efficiency": 0.35,

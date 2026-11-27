@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { api } from '@/services/api';
 import type { HealthResponse } from '@/types/api';
-import { HexIcon, ReCodeXLogo } from './ReCodeXLogo';
+import { HexIcon, GreenCoderLogo } from './GreenCoderLogo';
 
 const NAV_ITEMS = [
   { to: '/playground',   icon: Code2,      label: 'Playground' },
@@ -38,7 +38,7 @@ export function AppShell() {
         <div className="sidebar-logo">
           {collapsed
             ? <HexIcon size={30} />
-            : <ReCodeXLogo wordmark iconSize={30} />
+            : <GreenCoderLogo wordmark iconSize={30} />
           }
         </div>
 

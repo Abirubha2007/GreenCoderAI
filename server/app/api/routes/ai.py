@@ -11,7 +11,7 @@ from app.schemas import (
 from app.services import groq_service
 
 router = APIRouter(prefix="/ai", tags=["ai"])
-logger = logging.getLogger("recodex.routes.ai")
+logger = logging.getLogger("greencoder.routes.ai")
 
 
 def _require_groq():

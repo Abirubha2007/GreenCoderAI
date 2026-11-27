@@ -9,7 +9,7 @@ from app.services.benchmark_service import compare_versions
 from app.services.proof_service import export_proof_report_html
 
 router = APIRouter(tags=["compare"])
-logger = logging.getLogger("recodex.routes.compare")
+logger = logging.getLogger("greencoder.routes.compare")
 
 
 def _check_limits(req: CompareRequest):

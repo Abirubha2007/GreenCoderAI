@@ -8,7 +8,7 @@ from app.schemas import ExecuteRequest, ExecuteResponse
 from app.services.execution_service import execute_code
 
 router = APIRouter(tags=["execution"])
-logger = logging.getLogger("recodex.routes.execute")
+logger = logging.getLogger("greencoder.routes.execute")
 
 
 @router.post("/execute", response_model=ExecuteResponse)

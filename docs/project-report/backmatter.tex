@@ -1,0 +1,278 @@
+\chapterdivider{Appendix}
+
+\appendix
+
+\chapter*{Appendix A: Source Code Listings}
+\addcontentsline{toc}{chapter}{APPENDIX A: SOURCE CODE LISTINGS}
+
+\section*{Listing 1: Sandbox Execution Service}
+\begin{lstlisting}[language=Python, caption={execution\_service.py -- Isolated Sandbox Execution with Timeout and Buffer Clamping}]
+import asyncio
+import httpx
+from typing import Optional
+from app.core.config import get_settings
+from app.schemas import ExecutionResult
+
+async def execute_code_sandboxed(
+    language: str,
+    source_code: str,
+    stdin: str = "",
+    timeout_seconds: float = 5.0
+) -> ExecutionResult:
+    settings = get_settings()
+    endpoint = f"{settings.ONLINECOMPILER_API_URL}/api/run-code-sync/"
+    payload = {
+        "compiler": settings.get_compiler_for_language(language),
+        "code": source_code,
+        "input": stdin,
+    }
+    headers = {"x-api-key": settings.ONLINECOMPILER_API_KEY}
+    
+    try:
+        async with httpx.AsyncClient(timeout=timeout_seconds) as client:
+            resp = await client.post(endpoint, json=payload, headers=headers)
+            resp.raise_for_status()
+            data = resp.json()
+            
+            # Enforce 64 KB output buffer boundary
+            stdout = (data.get("output") or "")[:65536]
+            return ExecutionResult(
+                status="accepted" if data.get("exitCode", 0) == 0 else "runtime_error",
+                stdout=stdout,
+                stderr=data.get("errors", "")[:65536],
+                time_seconds=float(data.get("time", 0.0)),
+                memory_kb=int(data.get("memory", 0)),
+                exit_code=int(data.get("exitCode", 0)),
+            )
+    except httpx.TimeoutException:
+        return ExecutionResult(
+            status="time_limit_exceeded",
+            stdout="",
+            stderr=f"Execution exceeded timeout limit ({timeout_seconds:.1f}s)",
+            time_seconds=timeout_seconds,
+            memory_kb=0,
+            exit_code=-1,
+        )
+\end{lstlisting}
+
+\newpage
+\section*{Listing 2: Proof-Carrying Optimization Engine}
+\begin{lstlisting}[language=Python, caption={proof\_service.py -- SHA-256 Fingerprinting, Secret Scrubbing, and HTML Certificate Builder}]
+import hashlib
+import re
+import uuid
+from datetime import datetime, timezone
+from typing import List, Dict, Any
+
+def compute_sha256(source: str) -> str:
+    return hashlib.sha256(source.encode("utf-8")).hexdigest()
+
+def redact_secrets(text: str) -> str:
+    # Scrub API keys, tokens, and database credentials
+    scrubbed = re.sub(r"sk-[a-zA-Z0-9_-]{20,}", "[REDACTED_API_KEY]", text)
+    scrubbed = re.sub(r"(?i)(api[_-]?key|secret)\s*[:=]\s*['\"][^'\"]+['\"]", r"\1=[REDACTED]", scrubbed)
+    return scrubbed
+
+def generate_proof_report(
+    language: str,
+    original_code: str,
+    candidate_code: str,
+    test_inputs: List[str],
+    orig_exec: Dict[str, Any],
+    cand_exec: Dict[str, Any],
+) -> Dict[str, Any]:
+    orig_clean = redact_secrets(original_code)
+    cand_clean = redact_secrets(candidate_code)
+    
+    # Assert bitwise output equivalence across tests
+    outputs_match = (orig_exec.get("stdout") == cand_exec.get("stdout"))
+    time_delta = cand_exec.get("time_seconds", 0.0) - orig_exec.get("time_seconds", 0.0)
+    
+    return {
+        "id": f"proof_{uuid.uuid4().hex[:16]}",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "language": language,
+        "test_inputs": test_inputs,
+        "source": {
+            "original": {"sha256": compute_sha256(orig_clean), "bytes": len(orig_clean)},
+            "candidate": {"sha256": compute_sha256(cand_clean), "bytes": len(cand_clean)},
+        },
+        "correctness": {
+            "status": "verified" if outputs_match else "failed",
+            "outputs_match": outputs_match,
+        },
+        "performance": {
+            "verdict": "improvement" if (outputs_match and time_delta < 0) else "regression",
+            "time_delta_seconds": round(time_delta, 4),
+        },
+        "secrets_redacted": True,
+    }
+\end{lstlisting}
+
+\newpage
+\section*{Listing 3: AST Static Analysis Engine}
+\begin{lstlisting}[language=Python, caption={analysis\_service.py -- Python AST Nested Loop and Pattern Visitor}]
+import ast
+from typing import List, Dict, Any
+
+class ReCodeXASTVisitor(ast.NodeVisitor):
+    def __init__(self):
+        self.findings = []
+        self.loop_stack = []
+
+    def visit_For(self, node):
+        self._check_loop(node)
+        self.loop_stack.append(node)
+        self.generic_visit(node)
+        self.loop_stack.pop()
+
+    def visit_While(self, node):
+        self._check_loop(node)
+        self.loop_stack.append(node)
+        self.generic_visit(node)
+        self.loop_stack.pop()
+
+    def _check_loop(self, node):
+        depth = len(self.loop_stack) + 1
+        if depth >= 2:
+            self.findings.append({
+                "rule_id": "PY001",
+                "title": f"Nested Loop Detected (depth={depth})",
+                "severity": "warning" if depth == 2 else "critical",
+                "confidence": "high",
+                "line": getattr(node, "lineno", 1),
+                "explanation": f"Loop nested at depth {depth} creates O(n^{depth}) polynomial complexity.",
+            })
+
+def analyze_python_ast(source_code: str) -> List[Dict[str, Any]]:
+    try:
+        tree = ast.parse(source_code)
+        visitor = ReCodeXASTVisitor()
+        visitor.visit(tree)
+        return visitor.findings
+    except SyntaxError as err:
+        return [{"rule_id": "SYN001", "title": "Syntax Error", "severity": "error", "line": err.lineno}]
+\end{lstlisting}
+
+\newpage
+\chapter*{Appendix B: Screenshots of System Interfaces}
+\addcontentsline{toc}{chapter}{APPENDIX B: SCREENSHOTS OF SYSTEM INTERFACES}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/01_landing_page.png}
+\caption*{Figure B.1: ReCodeX Landing Page with Hexagon Tech Logo, Tagline, and Navigation}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.1:} The ReCodeX landing page introduces the platform with the official Hexagon Tech brand identity, emerald-teal geometric facets with coding brackets \texttt{</>}, the dark navy wordmark, and the official tagline: \textit{Write · Run · Optimize · Verify}. The hero section articulates the core mission of verifying AI code before trusting it, providing direct one-click navigation to the interactive Playground.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/02_proof_certificate_export.png}
+\caption*{Figure B.2: Standalone Exported Proof Certificate with Cryptographic Integrity Seals}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.2:} Demonstrates the exported standalone HTML verification certificate compiled by the ReCodeX Proof Service. The certificate provides a self-contained, portable audit trail displaying the unique proof identifier, execution runtime and memory metrics, exit codes, bitwise output equivalence verdict, and SHA-256 cryptographic hashes for both original and candidate source trees without embedding sensitive environment secrets.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/03_playground_editor.png}
+\caption*{Figure B.3: Monaco Code Playground and Multi-Language Runner}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.3:} The main Playground view features Microsoft's Monaco Editor configured with dark-mode syntax styling, language selection dropdown (Python, C, C++, Java, JavaScript), editor configuration toggles, standard input streaming tabs, and the execution action bar.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/04_playground_execution.png}
+\caption*{Figure B.4: Sandbox Execution Output with Stdin Stream Buffer and Timing Telemetry}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.4:} Demonstrates real-time execution in the remote sandbox. Standard output is captured and displayed alongside empirical wall-clock execution duration, memory consumption, and zero exit code confirmation.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/05_analysis_greenscore.png}
+\caption*{Figure B.5: AST Static Analysis Findings, Complexity Estimation, and Green Score Gauge}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.5:} The Analysis view displays the multi-factor Green Score gauge (0--100) alongside deterministic AST static analysis findings, rule IDs, line numbers, severity indicators, and Groq AI complexity explanations.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/06_greendiff_verification.png}
+\caption*{Figure B.6: Green Diff Dual-Monaco Comparison, Test Harness, and Verification Results}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.6:} The Green Diff interface renders original source code side-by-side with the candidate optimization. Clicking \textit{Verify \& Compare} runs both through identical test cases, confirming bitwise output equality, displaying negative latency deltas ($\Delta t < 0$), and linking to the generated Proof Report.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/07_proof_report.png}
+\caption*{Figure B.7: Interactive Proof Report Audit View with SHA-256 Hashes and HTML Export}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.7:} The dedicated in-app Proof Report view presents the complete audit trail following successful Green Diff verification: unique proof ID (\texttt{proof\_}\allowbreak\texttt{2994e15b23344ea9}), isolated execution provider telemetry (\texttt{onlinecompiler}), runtime and memory deltas, verification status badges, SHA-256 cryptographic source fingerprints, execution output samples, missing evidence audit, unresolved risk disclaimers, and the active \textit{Download HTML} certificate button.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/08_benchmark_results.png}
+\caption*{Figure B.8: Benchmark Statistical Distribution and Latency Graphs}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.8:} The Benchmark view conducts iterative multi-run profiling across configurable sample sizes, displaying statistical distributions (mean, median, standard deviation) and visual latency charts via Recharts.
+
+\newpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/09_settings_config.png}
+\caption*{Figure B.9: System Settings and Execution Provider Verification}
+\end{figure}
+
+\noindent\textbf{Description of Figure B.9:} The Settings interface provides real-time infrastructure diagnostics, verifying connectivity to the remote execution engine (OnlineCompiler.io), supported language compilers, and Groq cloud inference status without exposing API credentials.
+
+\newpage
+% ── References ────────────────────────────────────────────────────────────────
+\chapter*{References}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\begin{enumerate}
+  \item M. Chen et al., ``Evaluating Large Language Models Trained on Code,'' \textit{arXiv preprint arXiv:2107.03374}, pp. 1--42, Jul. 2021.
+  \item J. Jeon, J. Jang, and S. K. Jung, ``Development and Classroom Evaluation of a Static-Assessment Programming Practice Platform: Scaffolding Intensity and Subsequent-Task Performance,'' \textit{IEEE Access}, vol. 13, pp. 18920--18935, 2025, doi: 10.1109/ACCESS.2025.3534211.
+  \item S. Wasik, M. Antczak, J. Badura, A. Laskowski, and T. Sternal, ``A Survey on Online Judge Systems and Their Applications,'' \textit{ACM Computing Surveys}, vol. 51, no. 1, pp. 1--34, 2018, doi: 10.1145/3143560.
+  \item G. C. Necula, ``Proof-Carrying Code,'' in \textit{Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL '97)}, Paris, France, 1997, pp. 106--119.
+  \item H. Keuning, J. Jeuring, and B. Heeren, ``A Systematic Literature Review of Automated Feedback Generation for Programming Exercises,'' \textit{ACM Transactions on Computing Education}, vol. 19, no. 1, pp. 1--43, 2019, doi: 10.1145/3231711.
+  \item S. R. Chhetri, N. Rashid, S. Faezi, and M. A. Al Faruque, ``Security Trends and Advances in Web-Based Cyber-Physical Systems,'' \textit{IEEE Design \& Test}, vol. 34, no. 3, pp. 37--44, Jun. 2017.
+  \item A. Zagalsky, J. Feliciano, M. A. Storey, Y. Zhao, and W. Wang, ``The Emergence of GitHub as a Collaborative Platform for Education,'' in \textit{Proceedings of the 18th ACM Conference on Computer Supported Cooperative Work \& Social Computing (CSCW)}, 2015, pp. 1906--1917.
+  \item V. Garousi, G. Giray, E. Tüzün, C. Catal, and M. Felderer, ``Closing the Gap Between Software Engineering Education and Industrial Needs,'' \textit{IEEE Software}, vol. 37, no. 2, pp. 68--77, 2020.
+  \item E. Gamma, R. Helm, R. Johnson, and J. Vlissides, \textit{Design Patterns: Elements of Reusable Object-Oriented Software}, Reading, MA: Addison-Wesley, 1994.
+  \item R. S. Pressman and B. R. Maxim, \textit{Software Engineering: A Practitioner's Approach}, 9th ed., New York, NY: McGraw-Hill Education, 2020.
+\end{enumerate}
+
+\newpage
+% ── Bibliography ──────────────────────────────────────────────────────────────
+\chapter*{Bibliography}
+\addcontentsline{toc}{chapter}{BIBLIOGRAPHY}
+
+\subsection*{1. Foundational Textbooks and System Architecture References:}
+\begin{itemize}
+  \item A. Silberschatz, P. B. Galvin, and G. Gagne, \textit{Operating System Concepts}, 10th ed., Hoboken, NJ: John Wiley \& Sons, 2018.
+  \item A. S. Tanenbaum and M. Van Steen, \textit{Distributed Systems: Principles and Paradigms}, 3rd ed., CreateSpace Independent Publishing, 2017.
+  \item A. V. Aho, M. S. Lam, R. Sethi, and J. D. Ullman, \textit{Compilers: Principles, Techniques, and Tools}, 2nd ed., Boston, MA: Pearson, 2006.
+  \item M. Fowler, \textit{Refactoring: Improving the Design of Existing Code}, 2nd ed., Boston, MA: Addison-Wesley Professional, 2018.
+\end{itemize}
+
+\subsection*{2. Open-Source Specifications and Platform Architecture:}
+\begin{itemize}
+  \item \textbf{ReCodeX Repository \& Verification Engine:} Official open-source codebase hosted at \url{https://github.com/Abirubha2007/RecodeX}, incorporating reactive Monaco DiffEditor verification and standalone Proof Report certificate compilation.
+  \item \textbf{Judge0 CE API Specification:} Open-source multi-language code execution system documentation, accessed October 2026. Available: \url{https://ce.judge0.com/}.
+  \item \textbf{Microsoft Monaco Editor Engine:} Web-based code editor powering Visual Studio Code, accessed October 2026. Available: \url{https://microsoft.github.io/monaco-editor/}.
+  \item \textbf{Groq Cloud Inference Platform:} High-speed Language Processing Unit (LPU) REST API specification and Llama 3 models, accessed October 2026. Available: \url{https://groq.com/}.
+\end{itemize}

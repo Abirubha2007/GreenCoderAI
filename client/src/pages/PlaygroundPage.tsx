@@ -7,7 +7,7 @@ import { AnalysisSidebar } from '@/components/analysis/AnalysisSidebar';
 import { AIAssistantPanel } from '@/components/ai-assistant/AIAssistantPanel';
 
 const SAMPLE_CODE: Record<string, string> = {
-  python: `# ReCodeX Python Sample
+  python: `# Green Coder AI Python Sample
 def bubble_sort(arr):
     n = len(arr)
     for i in range(n):
@@ -42,7 +42,7 @@ int main() {
     return 0;
 }
 `,
-  javascript: `// ReCodeX JavaScript Sample
+  javascript: `// Green Coder AI JavaScript Sample
 function bubbleSort(arr) {
   const n = arr.length;
   for (let i = 0; i < n; i++) {
@@ -90,7 +90,7 @@ export function PlaygroundPage() {
   const consoleHeight = 220;
 
   useEffect(() => {
-    document.title = 'ReCodeX – Playground';
+    document.title = 'Green Coder AI – Playground';
     api.languages().then(setLanguages).catch(() => {});
   }, []);
 

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ReCodeX Proof Report – proof_bf3e17f0daf049ab</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 40px;
+      color: #1f2937;
+      background: #fafafa;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e5e7eb;
+    }
+    header {
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+    .card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.875rem;
+    }
+    th, td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.8125rem;
+      overflow-x: auto;
+      max-height: 280px;
+    }
+    .code-hash {
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: #6b7280;
+      word-break: break-all;
+    }
+    @media print {
+      body { background: #fff; margin: 0; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      pre { max-height: none; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <h1 style="margin: 0; font-size: 1.5rem; color: #111827;">ReCodeX Proof-Carrying Optimization Report</h1>
+        <span style="font-size: 0.875rem; color: #6b7280;">ID: proof_bf3e17f0daf049ab</span>
+      </div>
+      <div style="margin-top: 8px; font-size: 0.8125rem; color: #6b7280;">
+        Timestamp: 2026-10-25T05:18:51.377645+00:00 &bull; Language: <strong>python</strong> &bull; Provider: <strong>onlinecompiler (python-3.14)</strong>
+      </div>
+    </header>
+
+    <!-- Correctness & Performance Summary -->
+    <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+      <div style="flex: 1; padding: 16px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;">
+        <div style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #6b7280;">Correctness Status</div>
+        <div style="font-size: 1.125rem; font-weight: 700; color: #047857; margin-top: 4px;">Verified for tested cases</div>
+        <p style="font-size: 0.8125rem; margin: 6px 0 0 0; color: #374151;">Candidate executed successfully and produced output identical to the original code across all tested inputs.</p>
+      </div>
+
+      <div style="flex: 1; padding: 16px; border-radius: 8px; background: #eff6ff; border: 1px solid #e5e7eb;">
+        <div style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #6b7280;">Performance Verdict</div>
+        <div style="font-size: 1.125rem; font-weight: 700; color: #1d4ed8; margin-top: 4px;">Performance Equivalence</div>
+        <p style="font-size: 0.8125rem; margin: 6px 0 0 0; color: #374151;">Both versions demonstrated equivalent execution speed (delta: -0.001s).</p>
+      </div>
+    </div>
+
+    <!-- Execution Outcomes Table -->
+    <div class="card">
+      <h3 style="margin-top: 0; font-size: 1rem;">Execution Outcomes</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Exit Code</th>
+            <th>Runtime</th>
+            <th>Memory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Original</strong></td>
+            <td>accepted</td>
+            <td>0</td>
+            <td>0.034s</td>
+            <td>14428 KB</td>
+          </tr>
+          <tr>
+            <td><strong>Candidate</strong></td>
+            <td>accepted</td>
+            <td>0</td>
+            <td>0.033s</td>
+            <td>12996 KB</td>
+          </tr>
+          <tr style="font-weight: 600; background: #fafafa;">
+            <td><strong>Delta</strong></td>
+            <td>Outputs Match</td>
+            <td>-</td>
+            <td>-0.001s</td>
+            <td>-1432 KB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Source Snapshots & Hashes -->
+    <div class="card">
+      <h3 style="margin-top: 0; font-size: 1rem;">Cryptographic Source Proof</h3>
+      <div style="margin-bottom: 12px;">
+        <div><strong>Original SHA-256:</strong> <span class="code-hash">6e7475015df0639a16dfad407b01e08f8906c3bd931bbac92967506865c637b6</span></div>
+        <div><strong>Candidate SHA-256:</strong> <span class="code-hash">41d257778c6bb288c9141266204e8f51e36a226d381c40b37ac583432debb2bc</span></div>
+      </div>
+      <div style="display: flex; gap: 16px;">
+        <div style="flex: 1;">
+          <h4 style="margin: 4px 0; font-size: 0.875rem;">Original Source</h4>
+          <pre><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] &gt; arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+
+print(&#x27;Sorted:&#x27;, bubble_sort([64, 34, 25, 12, 22, 11, 90]))</code></pre>
+        </div>
+        <div style="flex: 1;">
+          <h4 style="margin: 4px 0; font-size: 0.875rem;">Candidate Source</h4>
+          <pre><code>def quick_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x &lt; pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x &gt; pivot]
+    return quick_sort(left) + middle + quick_sort(right)
+
+print(&#x27;Sorted:&#x27;, quick_sort([64, 34, 25, 12, 22, 11, 90]))</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Evidence Limitations, Missing Metrics, and Unresolved Risks -->
+    <div class="card">
+      <h3 style="margin-top: 0; font-size: 1rem;">Evidence Qualification & Governance</h3>
+      
+      <h4 style="margin: 8px 0 4px 0; font-size: 0.875rem; color: #b45309;">Missing Metrics</h4>
+      <ul style="font-size: 0.8125rem; margin: 4px 0; padding-left: 20px;">
+        <li>No custom stdin inputs provided; comparison relied solely on default empty stdin.</li>
+      </ul>
+
+      <h4 style="margin: 12px 0 4px 0; font-size: 0.875rem; color: #4b5563;">Limitations</h4>
+      <ul style="font-size: 0.8125rem; margin: 4px 0; padding-left: 20px;">
+        <li>Comparison uses exact string matching of stdout. Floating-point output or OS-specific formatting may cause false mismatches.</li><li>Memory measurements depend on execution provider support.</li><li>The AI has not executed or verified this code; the execution provider has.</li>
+      </ul>
+
+      <h4 style="margin: 12px 0 4px 0; font-size: 0.875rem; color: #b91c1c;">Unresolved Risks</h4>
+      <ul style="font-size: 0.8125rem; margin: 4px 0; padding-left: 20px;">
+        <li>Verification is bounded strictly to the tested input set; this report does not constitute a formal mathematical proof for all arbitrary unbounded inputs.</li><li>Corner cases, recursion limits, memory exhaustion under heavy load, and integer overflows remain unverified unless included in test inputs.</li><li>Non-deterministic, multi-threaded, or asynchronous I/O behavior cannot be guaranteed identical across all external runtimes.</li>
+      </ul>
+    </div>
+
+    <footer style="text-align: center; font-size: 0.75rem; color: #9ca3af; margin-top: 24px;">
+      Generated by ReCodeX Proof-Carrying Optimization Service &bull; Secrets Redacted: True
+    </footer>
+  </div>
+</body>
+</html>

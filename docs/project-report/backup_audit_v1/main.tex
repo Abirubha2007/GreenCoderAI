@@ -1,0 +1,133 @@
+\documentclass[12pt,a4paper]{report}
+
+% ── Essential Packages ────────────────────────────────────────────────────────
+\usepackage[a4paper, left=35mm, right=25mm, top=25mm, bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage[font=small, labelfont=bf, justification=centering, labelsep=colon]{caption}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+% ── Code Listings Styling ─────────────────────────────────────────────────────
+\definecolor{codebg}{rgb}{0.97, 0.98, 0.99}
+\definecolor{codegreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{codegray}{rgb}{0.45, 0.45, 0.45}
+\definecolor{codepurple}{rgb}{0.50, 0.00, 0.50}
+\definecolor{codeblue}{rgb}{0.00, 0.20, 0.70}
+
+\lstdefinestyle{codestyle}{
+  backgroundcolor=\color{codebg},
+  commentstyle=\color{codegreen}\itshape,
+  keywordstyle=\color{codeblue}\bfseries,
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=none,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{black!30},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=10pt,
+  belowskip=10pt,
+  lineskip=1pt
+}
+\lstset{style=codestyle}
+
+% ── Page Layout & Numbering ───────────────────────────────────────────────────
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+
+% ── Section Heading Formats (Matching Sample Report) ──────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {10pt}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-20pt}{24pt}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries}
+  {\thesection}
+  {1em}
+  {\MakeUppercase}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsubsection}
+  {1em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ── Chapter Divider Macro ─────────────────────────────────────────────────────
+\newcommand{\chapterdivider}[1]{%
+  \clearpage
+  \thispagestyle{plain}%
+  \vspace*{\fill}%
+  \begin{center}%
+    {\Large \textbf{\MakeUppercase{#1}}\par}%
+  \end{center}%
+  \vspace*{\fill}%
+  \clearpage
+}
+
+% ── Paragraph Indentation ─────────────────────────────────────────────────────
+\setlength{\parindent}{18pt}
+\setlength{\parskip}{0pt}
+
+% ── Document Starts ───────────────────────────────────────────────────────────
+\begin{document}
+
+\input{frontmatter.tex}
+
+% ── Main Body ─────────────────────────────────────────────────────────────────
+\input{ch1_introduction.tex}
+\input{ch2_literature_survey.tex}
+\input{ch3_system_analysis.tex}
+\input{ch4_system_specification.tex}
+\input{ch5_implementation.tex}
+\input{ch6_system_design.tex}
+\input{ch7_system_testing.tex}
+\input{ch8_feasibility_study.tex}
+\input{ch9_conclusion.tex}
+
+% ── Back Matter ───────────────────────────────────────────────────────────────
+\input{backmatter.tex}
+
+\end{document}

@@ -9,6 +9,7 @@ export function SettingsPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    document.title = 'Green Coder AI – Settings';
     api.health()
       .then(h => { setHealth(h); setLoading(false); })
       .catch(e => { setError(e.message); setLoading(false); });
@@ -21,7 +22,7 @@ export function SettingsPage() {
         <h1 style={{ fontSize: '1.25rem', margin: 0 }}>Settings & Configuration</h1>
       </div>
       <p className="text-sm text-muted mb-6">
-        ReCodeX reads configuration from the <code>.env</code> file in the server root.
+        Green Coder AI reads configuration from the <code>.env</code> file in the server root.
         No credentials are stored in the browser.
       </p>
 

@@ -1,5 +1,5 @@
 """
-ReCodeX FastAPI Application Entry Point
+Green Coder AI FastAPI Application Entry Point
 """
 
 import logging
@@ -17,23 +17,23 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",
 )
-logger = logging.getLogger("recodex")
+logger = logging.getLogger("greencoder")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
-    logger.info("ReCodeX starting – env=%s debug=%s", settings.APP_ENV, settings.APP_DEBUG)
+    logger.info("Green Coder AI starting – env=%s debug=%s", settings.APP_ENV, settings.APP_DEBUG)
     yield
-    logger.info("ReCodeX shutting down")
+    logger.info("Green Coder AI shutting down")
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
 
     app = FastAPI(
-        title="ReCodeX API",
-        description="AI-powered coding workspace backend",
+        title="Green Coder AI API",
+        description="Green Coder AI coding workspace backend",
         version="1.0.0",
         docs_url="/docs" if settings.APP_DEBUG else None,
         redoc_url="/redoc" if settings.APP_DEBUG else None,

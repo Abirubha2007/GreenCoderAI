@@ -15,7 +15,7 @@ import httpx
 from app.core import config
 from app.schemas import ExecuteResponse
 
-logger = logging.getLogger("recodex.execution")
+logger = logging.getLogger("greencoder.execution")
 
 # OnlineCompiler.io compiler identifiers
 LANGUAGE_MAP: Dict[str, str] = {

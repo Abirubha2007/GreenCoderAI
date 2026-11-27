@@ -14,7 +14,7 @@ from typing import List, Tuple
 
 from app.schemas import ComplexityEstimate
 
-logger = logging.getLogger("recodex.complexity")
+logger = logging.getLogger("greencoder.complexity")
 
 UNKNOWN = "Unknown"
 

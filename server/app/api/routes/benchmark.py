@@ -9,7 +9,7 @@ from app.schemas import BenchmarkRequest, BenchmarkDataPoint, BenchmarkResponse
 from app.services.execution_service import execute_code
 
 router = APIRouter(tags=["benchmark"])
-logger = logging.getLogger("recodex.routes.benchmark")
+logger = logging.getLogger("greencoder.routes.benchmark")
 
 
 @router.post("/benchmark", response_model=BenchmarkResponse)

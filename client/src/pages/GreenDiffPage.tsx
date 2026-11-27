@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { DiffEditor } from '@monaco-editor/react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -46,6 +46,10 @@ const VERDICT_STYLES = {
 
 export function GreenDiffPage() {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = 'Green Coder AI – Green Diff';
+  }, []);
 
   const [language, setLanguage] = useState(() =>
     sessionStorage.getItem('greenDiffLanguage') || 'python'

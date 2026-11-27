@@ -1,0 +1,33 @@
+\chapterdivider{Literature Survey}
+
+\chapter{Literature Survey}
+
+\noindent``Evaluating Large Language Models Trained on Code'' by Chen, M. et al. (2021) [1] -- The authors introduced Codex, a specialized GPT-3 model fine-tuned on public GitHub repositories, and formalized the HumanEval evaluation benchmark. Their empirical investigation demonstrated that while generative LLMs achieve remarkable pass rates on introductory programming tasks, code generation remains purely probabilistic. The authors highlighted that models routinely fail edge cases, create non-terminating loops, and introduce subtle semantic regressions that cannot be detected without dynamic execution against rigorous unit tests. The study demonstrated the fundamental necessity of dynamic test harnesses to validate AI-generated source code before adoption.
+
+\noindent``Development and Classroom Evaluation of a Static-Assessment Programming Practice Platform'' by Jeon, J., Jang, J., and Jung, S. K. (2025) [2] -- The authors investigated web-based programming education platforms (Code-Assist-Lab) that utilize static code evaluation paradigms, specifically abstract syntax tree (AST) inspection, cyclomatic complexity calculations via Radon, and style linting via Flake8. The authors demonstrated that static evaluation reduces server-side execution risks and infrastructure costs by avoiding arbitrary dynamic execution. However, as noted in their evaluation, static analysis alone cannot verify runtime behavior, handle dynamic edge cases, or enforce CPU and memory boundaries.
+
+\noindent``A Survey on Online Judge Systems and Their Applications'' by Wasik, S., Antczak, M., Badura, J., Laskowski, A., and Sternal, T. (2018) [3] -- This comprehensive survey analyzed the architectural paradigms of modern online judges, including sandbox process isolation, resource quota enforcement (CPU time and memory boundaries), and deterministic test case feeding. The authors emphasized that security vulnerabilities arise from improper system call interception and unbuffered stream exhaustion. They underscored that isolated, out-of-process containerized execution environments are essential for executing untrusted user-submitted code safely.
+
+\noindent``Proof-Carrying Code'' by Necula, G. C. (1997) [4] -- This seminal work formalized the Proof-Carrying Code (PCC) paradigm, wherein untrusted software binaries are delivered alongside an explicit, verifiable formal proof of safety. A consumer can rapidly and mechanically check the proof against safety policies without having to trust the producer or execute untrusted code in an unconstrained environment. This theoretical framework provides the foundational inspiration for Proof-Carrying Optimization (PCO) in modern AI developer tools.
+
+\vspace{6mm}
+\noindent To contextualize technical challenges and delineate the functional scope of ReCodeX, Table 2.1 summarizes recent literature, noting primary methodologies and identified operational gaps.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|c|p{3.5cm}|p{2.8cm}|c|p{4.8cm}|}
+\hline
+\textbf{S.NO} & \textbf{PAPER TITLE} & \textbf{AUTHOR(S)} & \textbf{YEAR} & \textbf{IDENTIFIED SCOPE \& OPERATIONAL GAPS} \\ \hline
+1 & Evaluating Large Language Models Trained on Code & Chen, M. et al. & 2021 & Evaluates probabilistic LLM code generation; confirms high rate of functional hallucination; lacks interactive verification UI. \\ \hline
+2 & Static-Assessment Programming Practice Platform & Jeon, J., Jang, J., Jung, S. K. & 2025 & Focuses exclusively on static AST and linting rules; cannot verify runtime execution correctness or profile memory usage. \\ \hline
+3 & Survey on Online Judge Systems and Applications & Wasik, S. et al. & 2018 & Formalizes sandbox boundaries and process isolation; lacks generative AI integration and side-by-side verification diffing. \\ \hline
+4 & Proof-Carrying Code Foundations & Necula, G. C. & 1997 & Formalizes proof bundling with untrusted code; theoretical model without web-native cryptographic JSON/HTML auditing. \\ \hline
+\end{tabular}
+\caption*{Table 2.1: Comparative Summary of Literature Survey and Identified Scope}
+\end{table}
+
+\section*{Synthesis of Literature Gaps and Proposed System Rationale}
+Review of the literature reveals that existing platforms generally operate in disjointed silos: LLM generators produce code without execution verification (Chen et al. [1]); static analyzers inspect ASTs without dynamic evaluation (Jeon et al. [2]); online judges enforce sandbox boundaries without generative optimization workflows (Wasik et al. [3]); and theoretical proof systems lack lightweight web integration (Necula [4]).
+
+The proposed \textbf{ReCodeX} platform synthesizes these disparate paradigms into an integrated engineering workflow: (1) deterministic AST static analysis that scans code for algorithmic antipatterns before execution; (2) Groq-powered AI code candidate generation with structured prompt constraints; (3) an isolated sandbox runtime (Judge0 CE / OnlineCompiler.io) enforcing strict 5.0-second timeouts; (4) a Deterministic Green Diff verification engine executing baseline and candidate code across identical inputs; and (5) a Proof-Carrying Optimization audit protocol generating cryptographic SHA-256 evidence bundles and standalone HTML certificates.

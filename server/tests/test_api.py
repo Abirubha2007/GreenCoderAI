@@ -1,5 +1,5 @@
 """
-Backend tests for ReCodeX.
+Backend tests for Green Coder AI.
 """
 import pytest
 from fastapi.testclient import TestClient

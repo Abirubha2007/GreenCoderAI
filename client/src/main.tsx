@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 
 if (typeof document !== 'undefined') {
-  document.title = 'ReCodeX – Write. Run. Optimize. Evolve.';
+  document.title = 'Green Coder AI – Write. Run. Optimize. Evolve.';
 }
 
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {

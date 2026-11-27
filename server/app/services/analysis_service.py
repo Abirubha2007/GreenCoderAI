@@ -14,7 +14,7 @@ from typing import List
 
 from app.schemas import Finding
 
-logger = logging.getLogger("recodex.analysis")
+logger = logging.getLogger("greencoder.analysis")
 
 
 # ── Python AST analysis ───────────────────────────────────────────────────────

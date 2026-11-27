@@ -1,0 +1,97 @@
+\chapterdivider{System Specification}
+
+\chapter{System Specification}
+
+\section{Hardware Requirements}
+The ReCodeX platform is architected for lightweight, responsive execution across diverse developer devices while leveraging elastic cloud infrastructure for compute-intensive sandbox execution and LLM inference.
+
+\subsection{Client-Side Specifications}
+Table 4.1 specifies minimum and recommended hardware requirements for developer workstations accessing ReCodeX.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|l|p{9.0cm}|}
+\hline
+\textbf{Component} & \textbf{Specification / Threshold} \\ \hline
+Device Architecture & Laptop / Desktop Workstation (x86\_64 or ARM64) \\ \hline
+Processor & Dual-Core 2.0 GHz or higher (Quad-Core recommended) \\ \hline
+System Memory (RAM) & Minimum 4 GB RAM (8 GB recommended for Monaco DiffEditor) \\ \hline
+Available Storage & Minimum 200 MB free disk space for browser caching \\ \hline
+Display Resolution & 1366 $\times$ 768 minimum (1920 $\times$ 1080 recommended for side-by-side diff) \\ \hline
+Network Interface & Broadband / Wi-Fi connection (minimum 1 Mbps) \\ \hline
+\end{tabular}
+\caption*{Table 4.1: Client-Side Hardware Specifications}
+\end{table}
+
+\subsection{Server-Side Specifications}
+Table 4.2 details production backend server hardware specifications for hosting the FastAPI gateway and runtime sandbox coordinator.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|l|p{9.0cm}|}
+\hline
+\textbf{Infrastructure Layer} & \textbf{Deployment Specification} \\ \hline
+Server Compute & Cloud Container / Dedicated Linux Instance \\ \hline
+Processor (Virtual CPU) & Minimum 2 vCPUs @ 2.4 GHz \\ \hline
+Memory (RAM) & 2 GB Dedicated RAM (Dynamically Scalable to 4 GB) \\ \hline
+Persistent Storage & 10 GB SSD for logs, temporary compilations, and static assets \\ \hline
+Network Throughput & 100 Mbps or 1 Gbps symmetric interface \\ \hline
+Execution Sandbox & Remote containerized Judge0 CE / OnlineCompiler.io cluster \\ \hline
+\end{tabular}
+\caption*{Table 4.2: Production Cloud Server Hardware Specifications}
+\end{table}
+
+\section{Software Requirements and Exact Dependency Manifest}
+All software packages and execution environments were audited directly against the project manifests in \texttt{client/package.json} and \texttt{server/pyproject.toml} / \texttt{requirements.txt}.
+
+\subsection{Frontend Client Environment}
+Table 4.3 outlines verified frontend libraries, versions, and responsibilities.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|p{4.5cm}|p{9.5cm}|}
+\hline
+\textbf{Subsystem / Library} & \textbf{Verified Codebase Version / Specification} \\ \hline
+Web Browser Compatibility & Google Chrome 110+, Mozilla Firefox 115+, Microsoft Edge 110+ \\ \hline
+Single-Page Framework & React 19.0.0 with React DOM 19.0.0 \\ \hline
+Build Tool \& Bundler & Vite 6.0.1 (ES Modules mode with Hot Module Replacement) \\ \hline
+Language Standard & TypeScript 5.6.3 (Strict type checking enabled) \\ \hline
+Code Editor Engine & Microsoft Monaco Editor (@monaco-editor/react 4.7.0) \\ \hline
+Iconography & Lucide React 0.462.0 \\ \hline
+Data Visualization & Recharts 2.15.4 (SVG-based reactive chart components) \\ \hline
+Testing Framework & Vitest 2.1.9 with @testing-library/react 16.3.3 \\ \hline
+\end{tabular}
+\caption*{Table 4.3: Frontend Subsystems and Verified Dependencies}
+\end{table}
+
+\subsection{Backend Application Environment}
+Table 4.4 catalogs verified backend services, frameworks, and infrastructure components.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|p{4.5cm}|p{9.5cm}|}
+\hline
+\textbf{Service / Component} & \textbf{Verified Codebase Version / Specification} \\ \hline
+Runtime Engine & Python 3.12 / 3.14 (Asynchronous asyncio event loop) \\ \hline
+Web Application Framework & FastAPI 0.115+ with ASGI Starlette engine \\ \hline
+Server Gateway & Uvicorn 0.34+ with uvloop high-throughput workers \\ \hline
+Schema Validation & Pydantic v2 (Strict request/response type modeling) \\ \hline
+HTTP Client & HTTPX 0.28+ (Async non-blocking connection pooling) \\ \hline
+AI Inference Engine & Groq Python SDK with Llama 3 models \\ \hline
+Code Execution Provider & OnlineCompiler.io / Judge0 CE REST endpoints \\ \hline
+Testing Framework & Pytest 9.1.1 with anyio and pytest-asyncio plugins \\ \hline
+\end{tabular}
+\caption*{Table 4.4: Backend Services and Infrastructure Manifest}
+\end{table}
+
+\section{Architectural Integration and Runtime Guards}
+The system architecture implements critical runtime guards:
+\begin{enumerate}
+  \item \textbf{CORS \& Request-ID Middleware:} The API gateway validates origin headers and dynamically attaches a unique UUIDv4 \texttt{X-Request-ID} to every inbound HTTP transaction for distributed request tracing.
+  \item \textbf{Wall-Clock Timeout Clamps:} All execution calls to remote sandbox workers are clamped by an asynchronous 5.0-second timeout, preventing hanging threads from infinite execution loops.
+  \item \textbf{Credential Redaction Filters:} Before serializing any code or proof bundle to disk or HTML certificate, regex scrubbers sanitize all occurrences of API keys, bearer tokens, and secrets.
+\end{enumerate}

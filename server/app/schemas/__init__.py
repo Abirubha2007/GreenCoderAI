@@ -1,4 +1,4 @@
-"""ReCodeX – shared Pydantic schemas."""
+"""Green Coder AI – shared Pydantic schemas."""
 
 from __future__ import annotations
 

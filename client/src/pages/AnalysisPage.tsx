@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
 import { Zap, AlertCircle, Info, X } from 'lucide-react';
 import { api } from '@/services/api';
@@ -12,6 +12,10 @@ export function AnalysisPage() {
   const [error, setError] = useState<string | null>(null);
   const [expandedFinding, setExpandedFinding] = useState<string | null>(null);
   const [severityFilter, setSeverityFilter] = useState<string>('all');
+
+  useEffect(() => {
+    document.title = 'Green Coder AI – Code Analysis';
+  }, []);
 
   const handleAnalyze = useCallback(async () => {
     if (!code.trim()) return;

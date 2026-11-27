@@ -1,0 +1,295 @@
+\chapterdivider{System Design}
+
+\chapter{System Design}
+
+\section{Introduction}
+The System Design phase translates functional and operational requirements of the ReCodeX platform into formal visual engineering models. Standard Unified Modeling Language (UML) diagrams and Data Flow Diagrams establish a rigorous architectural blueprint, ensuring domain entity consistency, transaction safety, and verifiable code execution boundaries across the application lifecycle.
+
+This chapter constructs five formal engineering models: Class Diagrams defining core domain models; Use Case Diagrams mapping human and external system actor interactions; Sequence Diagrams capturing asynchronous execution and comparison transactions; Activity Diagrams mapping the verification and proof certificate state machine; and Data Flow Diagrams formalizing information transformation across API and sandbox boundaries.
+
+\section{Class Diagram}
+The Class Diagram models the structural foundation of the platform's domain entities, including \texttt{CodeSubmission}, \texttt{ExecutionResult}, \texttt{StaticFinding}, \texttt{GreenScoreResult}, \texttt{ComparisonResult}, and \texttt{ProofReport}.
+
+\begin{figure}[h!]
+\centering
+\small
+\begin{tikzpicture}[
+  box/.style={rectangle, draw=black!80, fill=white, rounded corners=2pt, font=\scriptsize, align=left, inner sep=5pt, thick},
+  arr/.style={-{Stealth[scale=0.9]}, thick, draw=black!80}
+]
+
+\node[box] (sub) at (0, 4.5) {
+  \textbf{CodeSubmission}\\[1pt]
+  \rule{3.6cm}{0.4pt}\\[1pt]
+  + language: String\\
+  + source\_code: String\\
+  + stdin: String\\[1pt]
+  \rule{3.6cm}{0.4pt}\\[1pt]
+  + validate(): Boolean\\
+  + getHash(): String
+};
+
+\node[box] (exec) at (6.5, 4.5) {
+  \textbf{ExecutionResult}\\[1pt]
+  \rule{3.6cm}{0.4pt}\\[1pt]
+  + status: String\\
+  + stdout: String\\
+  + stderr: String\\
+  + time\_seconds: Float\\
+  + memory\_kb: Integer\\
+  + exit\_code: Integer
+};
+
+\node[box] (comp) at (0, 0) {
+  \textbf{ComparisonResult}\\[1pt]
+  \rule{3.6cm}{0.4pt}\\[1pt]
+  + correctness\_verified: Boolean\\
+  + outputs\_match: Boolean\\
+  + time\_delta\_seconds: Float\\
+  + verdict: String\\
+  + explanation: String\\[1pt]
+  \rule{3.6cm}{0.4pt}\\[1pt]
+  + evaluateVerdict(): String
+};
+
+\node[box] (proof) at (6.5, 0) {
+  \textbf{ProofReport}\\[1pt]
+  \rule{3.6cm}{0.4pt}\\[1pt]
+  + id: String\\
+  + timestamp: String\\
+  + language: String\\
+  + test\_inputs: List$<$String$>$\\
+  + source: SourceHashes\\
+  + correctness: CorrectnessBadge\\
+  + performance: PerfDelta\\
+  + secrets\_redacted: Boolean\\[1pt]
+  \rule{3.6cm}{0.4pt}\\[1pt]
+  + generateCertificateHTML(): String\\
+  + exportJSON(): String
+};
+
+\draw[arr] (sub) -- node[above, font=\tiny] {executes} (exec);
+\draw[arr] (sub) -- node[left, font=\tiny] {compares (1..2)} (comp);
+\draw[arr] (exec) -- (comp);
+\draw[arr] (comp) -- node[above, font=\tiny] {issues} (proof);
+
+\end{tikzpicture}
+\caption{ReCodeX Class Diagram}
+\label{fig:class}
+\end{figure}
+
+As shown in Figure \ref{fig:class}, the \texttt{CodeSubmission} entity represents user source code. Execution within the sandbox produces an \texttt{ExecutionResult}. The \texttt{ComparisonResult} encapsulates dual execution outputs, evaluates output matching, and produces an immutable \texttt{ProofReport} bundle with SHA-256 digests.
+
+\section{Use Case Diagram}
+The Use Case Diagram captures system functional requirements from the perspective of external actors: the Developer, the Administrator/Reviewer, and external system actors (the Sandbox Execution Worker and the Groq AI Engine).
+
+\begin{figure}[h!]
+\centering
+\small
+\begin{tikzpicture}[
+  actor/.style={
+    circle,
+    draw=black!85,
+    line width=0.9pt,
+    fill=black!5,
+    minimum size=0.65cm
+  },
+  uc/.style={
+    ellipse,
+    draw=black!85,
+    fill=white,
+    line width=0.8pt,
+    font=\scriptsize,
+    align=center,
+    inner sep=3pt,
+    text width=5.2cm,
+    minimum height=0.82cm
+  },
+  arr/.style={line width=0.8pt, draw=black!75}
+]
+
+% System Boundary Box
+\draw[thick, black!35, dashed, rounded corners=5pt] (-3.0, -3.7) rectangle (3.0, 4.3);
+\node[anchor=north, font=\scriptsize\bfseries\color{black!60}] at (0, 4.15) {ReCodeX Core Platform};
+
+% Actors
+\node[actor] (dev) at (-4.8, 0) {};
+\node[left=0.2cm of dev, font=\footnotesize\bfseries, align=right] {Developer};
+
+\node[actor] (ext) at (4.8, 0) {};
+\node[right=0.2cm of ext, font=\footnotesize\bfseries, align=left] {External AI /\\Sandbox Worker};
+
+% Use Cases (vertical central column)
+\node[uc] (uc1) at (0, 3.1) {Edit Code in Monaco Playground};
+\node[uc] (uc2) at (0, 1.9) {Run Sandboxed Code Execution};
+\node[uc] (uc3) at (0, 0.7) {Inspect AST Static Analysis \& Green Score};
+\node[uc] (uc4) at (0, -0.5) {Request Groq AI Candidate Optimization};
+\node[uc] (uc5) at (0, -1.7) {Verify \& Compare via Green Diff};
+\node[uc] (uc6) at (0, -2.9) {Download Standalone Proof Certificate};
+
+% Association Links from Developer
+\draw[arr] (dev.east) -- (uc1.west);
+\draw[arr] (dev.east) -- (uc2.west);
+\draw[arr] (dev.east) -- (uc3.west);
+\draw[arr] (dev.east) -- (uc4.west);
+\draw[arr] (dev.east) -- (uc5.west);
+\draw[arr] (dev.east) -- (uc6.west);
+
+% Association Links from External System Actor
+\draw[arr] (ext.west) -- (uc2.east);
+\draw[arr] (ext.west) -- (uc4.east);
+\draw[arr] (ext.west) -- (uc5.east);
+
+\end{tikzpicture}
+\caption{ReCodeX Use Case Diagram}
+\label{fig:usecase}
+\end{figure}
+
+\clearpage
+\section{Sequence Diagram}
+Figure \ref{fig:seq} illustrates the chronological message exchange between the React frontend client, the FastAPI application gateway, the isolated sandbox runner, and the proof engine during a \textit{Verify \& Compare} transaction.
+
+\begin{figure}[h!]
+\centering
+\small
+\begin{tikzpicture}[
+  lifeline/.style={thick, dashed, draw=black!40},
+  box/.style={rectangle, draw=black!80, fill=white, rounded corners=2pt, font=\scriptsize, align=center, inner sep=4pt, thick},
+  arr/.style={-{Stealth[scale=0.8]}, thick, draw=black!80},
+  msg/.style={font=\tiny, above}
+]
+
+% Participants
+\node[box] (c) at (0, 0) {React Client};
+\node[box] (g) at (3.5, 0) {FastAPI Gateway};
+\node[box] (s) at (7.0, 0) {Sandbox Service};
+\node[box] (p) at (10.5, 0) {Proof Engine};
+
+% Lifelines
+\draw[lifeline] (c) -- (0, -5.5);
+\draw[lifeline] (g) -- (3.5, -5.5);
+\draw[lifeline] (s) -- (7.0, -5.5);
+\draw[lifeline] (p) -- (10.5, -5.5);
+
+% Messages
+\draw[arr] (0, -0.8) -- node[msg] {POST /compare (orig, cand, test\_inputs)} (3.5, -0.8);
+\draw[arr] (3.5, -1.4) -- node[msg] {execute(orig, inputs)} (7.0, -1.4);
+\draw[arr] (7.0, -2.0) -- node[msg] {return orig\_result} (3.5, -2.0);
+\draw[arr] (3.5, -2.5) -- node[msg] {execute(cand, inputs)} (7.0, -2.5);
+\draw[arr] (7.0, -3.1) -- node[msg] {return cand\_result} (3.5, -3.1);
+\draw[arr] (3.5, -3.6) -- node[msg] {build\_proof\_report()} (10.5, -3.6);
+\draw[arr] (10.5, -4.2) -- node[msg] {proof\_report (SHA-256 hashes)} (3.5, -4.2);
+\draw[arr] (3.5, -4.8) -- node[msg] {200 OK ComparisonResult + ProofReport} (0, -4.8);
+
+\end{tikzpicture}
+\caption{Sequence Diagram: Deterministic Verify \& Compare Transaction}
+\label{fig:seq}
+\end{figure}
+
+\clearpage
+\section{Activity Diagram}
+The Activity Diagram in Figure \ref{fig:activity} models the control flow of the optimization and verification pipeline, formally tracing the decision logic when evaluating candidate improvements against baseline implementations.
+
+\begin{figure}[h!]
+\centering
+\small
+\begin{tikzpicture}[
+  startstop/.style={circle, fill=black, minimum size=0.45cm},
+  endstop/.style={circle, draw=black, double, line width=0.8pt, fill=black, minimum size=0.55cm},
+  act/.style={rectangle, draw=black!85, fill=white, rounded corners=3pt, font=\scriptsize, align=center, inner sep=4pt, line width=0.8pt},
+  dec/.style={diamond, draw=black!85, fill=yellow!10, aspect=2, font=\tiny, align=center, inner sep=2pt, line width=0.8pt},
+  arr/.style={-{Stealth[scale=0.8]}, line width=0.8pt, draw=black!80}
+]
+
+\node[startstop] (start) at (0, 0.4) {};
+\node[act, below=0.4cm of start] (edit) {Submit Original Code};
+\node[act, below=0.4cm of edit] (ast) {Run AST Static Analysis};
+\node[act, below=0.4cm of ast] (cand) {Generate Candidate via Groq AI};
+\node[act, below=0.4cm of cand] (run) {Execute Baseline \& Candidate on Test Inputs};
+\node[dec, below=0.5cm of run] (match) {Outputs\\Match?};
+
+\node[act, right=1.2cm of match, text width=2.8cm] (reject) {Mark Correctness Failed\\(Verdict: Rejected)};
+
+\node[dec, below=0.7cm of match] (faster) {$\Delta t < 0$ ?};
+
+\node[act, left=0.5cm of faster, yshift=-0.9cm, text width=2.3cm] (imp) {Mark Improvement};
+\node[act, right=0.5cm of faster, yshift=-0.9cm, text width=2.3cm] (reg) {Mark Regression};
+
+\node[act, below=2.1cm of faster, text width=6.6cm, fill=black!3] (proof) {Generate Proof Report \& SHA-256 Hashes};
+\node[endstop, below=0.5cm of proof] (stop) {};
+
+% Direct vertical and decision connections
+\draw[arr] (start) -- (edit);
+\draw[arr] (edit) -- (ast);
+\draw[arr] (ast) -- (cand);
+\draw[arr] (cand) -- (run);
+\draw[arr] (run) -- (match);
+
+% Match branches
+\draw[arr] (match.east) -- node[above=1pt, font=\tiny] {No} (reject.west);
+\draw[arr] (match.south) -- node[right=1pt, font=\tiny] {Yes} (faster.north);
+
+% Speed branches
+\draw[arr] (faster.west) -| node[above=1pt, font=\tiny] {Yes} (imp.north);
+\draw[arr] (faster.east) -| node[above=1pt, font=\tiny] {No} (reg.north);
+
+% Convergence to Proof Report (clean routing with zero overlaps)
+\draw[arr] (imp.south) -- (imp.south |- proof.north);
+\draw[arr] (reg.south) -- (reg.south |- proof.north);
+\draw[arr] (reject.east) -- ++(0.5, 0) |- (proof.east);
+
+% Final exit
+\draw[arr] (proof.south) -- (stop.north);
+
+\end{tikzpicture}
+\caption{Activity Diagram: Verification and Proof Certification Pipeline}
+\label{fig:activity}
+\end{figure}
+
+\clearpage
+\section{Data Flow Diagram (DFD Level 0 \& Level 1)}
+The Data Flow Diagram formalizes information transformation across logical boundaries. Level 0 represents the system context interacting with the Developer, OnlineCompiler/Judge0 Sandbox, and Groq Cloud. Level 1 decomposes the system into four core functional processes: Code Editing \& Syntax Parsing, Sandboxed Execution, Verification \& Diffing, and Proof Certification.
+
+\begin{figure}[h!]
+\centering
+\small
+\begin{tikzpicture}[
+  entity/.style={rectangle, draw=black!85, fill=blue!5, line width=0.8pt, font=\scriptsize\bfseries, align=center, inner sep=5pt},
+  proc/.style={circle, draw=black!85, fill=orange!5, line width=0.8pt, font=\scriptsize, align=center, minimum size=1.85cm},
+  store/.style={rectangle, draw=black!85, fill=green!5, line width=0.8pt, font=\scriptsize, align=center, inner sep=4pt},
+  arr/.style={-{Stealth[scale=0.8]}, line width=0.8pt, draw=black!80}
+]
+
+% Process nodes horizontally aligned
+\node[proc] (p1) at (-4.8, 0) {1.0\\AST Syntax\\Analysis};
+\node[proc] (p2) at (-1.6, 0) {2.0\\Sandbox\\Execution};
+\node[proc] (p3) at (1.6, 0) {3.0\\Green Diff\\Verification};
+\node[proc] (p4) at (4.8, 0) {4.0\\Proof\\Certification};
+
+% External Entities
+\node[entity, text width=2.6cm] (dev) at (-4.8, 2.3) {Developer\\(Browser)};
+\node[entity, text width=3.0cm] (cert) at (4.8, 2.3) {Exported Audit\\Bundle (HTML)};
+
+% Bottom row: Execution Provider & Session Proof Store with clear 1cm separation
+\node[entity, text width=2.6cm] (sand) at (-1.8, -2.5) {OnlineCompiler /\\Judge0 CE};
+\node[store, text width=2.6cm] (d1) at (1.8, -2.5) {D1: Session Proof\\Store (In-Memory)};
+
+% Flows
+\draw[arr] (dev.south) -- node[left=1pt, font=\tiny] {Source Code} (p1.north);
+\draw[arr] (p1.east) -- node[above=2pt, font=\tiny] {AST Tree} (p2.west);
+
+\draw[arr] ([xshift=-0.4cm]p2.south) -- node[left=1pt, font=\tiny] {Payload} ([xshift=-0.2cm]sand.north);
+\draw[arr] ([xshift=0.4cm]sand.north) -- node[right=1pt, font=\tiny] {Stdout} ([xshift=0.2cm]p2.south);
+
+\draw[arr] (p2.east) -- node[above=2pt, font=\tiny] {Dual Runs} (p3.west);
+\draw[arr] (p3.east) -- node[above=2pt, font=\tiny] {Evidences} (p4.west);
+
+\draw[arr] (p3.south) -- node[left=1pt, font=\tiny] {Save Proof} ([xshift=-0.2cm]d1.north);
+\draw[arr] (d1.east) -| node[near start, below=1pt, font=\tiny] {Stored Proof} (p4.south);
+
+\draw[arr] (p4.north) -- node[right=1pt, font=\tiny] {Certificate} (cert.south);
+
+\end{tikzpicture}
+\caption{Data Flow Diagram (Level 1 Functional Decomposition)}
+\label{fig:dfd}
+\end{figure}

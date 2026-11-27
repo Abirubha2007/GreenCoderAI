@@ -1,5 +1,5 @@
 """
-Tests for ReCodeX environment configuration and secret protection.
+Tests for Green Coder AI environment configuration and secret protection.
 """
 
 import os

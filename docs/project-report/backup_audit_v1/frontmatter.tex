@@ -1,0 +1,359 @@
+% ── Cover / Title Page ────────────────────────────────────────────────────────
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{-10mm}
+  \begin{minipage}[c]{0.18\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick, draw=black!70] (0,0) circle (1.1cm);
+      \node[align=center, font=\scriptsize\bfseries] at (0,0) {[AFFILIATING\\UNIV.\\EMBLEM]};
+    \end{tikzpicture}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.60\textwidth}
+    \centering
+    {\large\bfseries RECODEX: AN AI-POWERED CODE OPTIMIZATION AND VERIFICATION PLATFORM WITH DETERMINISTIC GREEN DIFF AND PROOF CERTIFICATION\par}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.18\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick, draw=black!70] (0,0) circle (1.1cm);
+      \node[align=center, font=\scriptsize\bfseries] at (0,0) {[COLLEGE\\CREST\\SEAL]};
+    \end{tikzpicture}
+  \end{minipage}
+
+  \vspace{18mm}
+  {\bfseries\large A PROJECT REPORT\par}
+  \vspace{6mm}
+  {\itshape Submitted by\par}
+  \vspace{6mm}
+
+  \begin{tabular}{ll}
+    \textbf{[CANDIDATE 1 NAME]} & \textbf{([REGISTER NUMBER 1])} \\[3mm]
+    \textbf{[CANDIDATE 2 NAME]} & \textbf{([REGISTER NUMBER 2])} \\
+  \end{tabular}
+
+  \vspace{14mm}
+  {\itshape in partial fulfillment for the award of the degree\par}
+  {\itshape of\par}
+  \vspace{4mm}
+  {\bfseries\large BACHELOR OF TECHNOLOGY\par}
+  {\itshape in\par}
+  {\bfseries\large [DEPARTMENT OF INFORMATION TECHNOLOGY]\par}
+
+  \vspace{14mm}
+  {\bfseries [INSTITUTION NAME, LOCATION - PINCODE]\par}
+  {\bfseries (AN AUTONOMOUS INSTITUTION)\par}
+
+  \vspace{8mm}
+  {\bfseries [AFFILIATING UNIVERSITY :: CITY - PINCODE]\par}
+
+  \vspace{6mm}
+  {\bfseries [MONTH - YEAR]}\par
+\end{center}
+\end{titlepage}
+
+% ── Bonafide Certificate ──────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries [AFFILIATING UNIVERSITY : CITY - PINCODE]\par}
+  \vspace{10mm}
+  {\large\bfseries BONAFIDE CERTIFICATE\par}
+\end{center}
+
+\vspace{10mm}
+\noindent Certified that this project report titled \textbf{``RECODEX: AN AI-POWERED CODE OPTIMIZATION AND VERIFICATION PLATFORM WITH DETERMINISTIC GREEN DIFF AND PROOF CERTIFICATION''} is the bonafide work of \textbf{[CANDIDATE 1 NAME] ([REGISTER NUMBER 1])} and \textbf{[CANDIDATE 2 NAME] ([REGISTER NUMBER 2])} who carried out the project work under my supervision.
+
+\vspace{25mm}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \textbf{SIGNATURE}\\[15mm]
+  \textbf{[HOD NAME, DEGREE]}\\[1mm]
+  \textbf{HEAD OF THE DEPARTMENT}\\[1mm]
+  Department of [Department]\\[1mm]
+  [Institution Name]\\[1mm]
+  [Location -- Pincode]
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \textbf{SIGNATURE}\\[15mm]
+  \textbf{[SUPERVISOR NAME, DEGREE]}\\[1mm]
+  \textbf{SUPERVISOR}\\[1mm]
+  [Designation]\\[1mm]
+  Department of [Department]\\[1mm]
+  [Institution Name]\\[1mm]
+  [Location -- Pincode]
+\end{minipage}
+
+\vspace{25mm}
+\noindent Submitted for [University/College] Project Viva-Voce held on \hrulefill
+
+\vspace{20mm}
+\noindent
+\textbf{INTERNAL EXAMINER}\hfill\textbf{EXTERNAL EXAMINER}
+
+% ── Acknowledgement ───────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries ACKNOWLEDGEMENT\par}
+\end{center}
+
+\vspace{8mm}
+\noindent First and foremost, we express our profound gratitude to our parents for providing us with a supportive environment and continuous encouragement for carrying out this project. We wish to express our sincere gratitude to our founder and Chairman, \textbf{[CHAIRMAN NAME, DEGREE]}, for his dedication and visionary leadership in educating us in this premier institution.
+
+\noindent We extend our deep gratitude to \textbf{[PRINCIPAL NAME, DEGREE]}, Principal, and \textbf{[VICE PRINCIPAL NAME, DEGREE]}, Vice Principal, [Institution Name], for their encouraging support and academic leadership throughout the course of this project.
+
+\noindent We express our sincere indebtedness to \textbf{[HOD NAME, DEGREE]}, Head of the Department, Department of [Department], for constant support, valuable suggestions, and departmental laboratory facilities.
+
+\noindent We are deeply grateful to our Project Supervisor, \textbf{[SUPERVISOR NAME, DEGREE]}, [Designation], Department of [Department], for continuous technical guidance, insightful code reviews, and patience throughout the conceptualization, architecture design, and development of \textbf{ReCodeX}.
+
+\noindent Our sincere thanks to all the faculty members of the Department of [Department] and our fellow students for their constructive feedback and collaborative assistance in the successful completion of this project.
+
+\noindent Finally, we bow before God, the Almighty, who guides our paths and blesses our endeavours. We offer our humble praise and gratitude to Almighty God for the successful completion of this project work.
+
+% ── Vision and Mission ────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries DEPARTMENT OF [INFORMATION TECHNOLOGY]\par}
+\end{center}
+
+\vspace{6mm}
+\noindent\textbf{Vision of the Institution:}\\
+We endeavour to impart futuristic technical education of the highest quality to the student community and to inculcate discipline in them with self-confidence and thus we prepare them for life as responsible citizens to uphold human values, to be of service at large and establish the Institution as a centre of academic excellence of global standards.
+
+\vspace{4mm}
+\noindent\textbf{Mission of the Institution:}\\
+We transform persons into personalities by state-of-the-art infrastructure, time consciousness, quick response and best practices through continuous assessment and advice.
+
+\vspace{4mm}
+\noindent\textbf{Vision of the Department:}\\
+To provide professional computing training to make competent engineers and thus prepare them to work in the emerging trends of the information technology and software engineering field.
+
+\vspace{4mm}
+\noindent\textbf{Mission of the Department:}
+\begin{enumerate}
+  \item Producing quality engineers with good technical knowledge by effective teaching and practical laboratory education.
+  \item Making competent software professionals adapt to dynamic industry needs and automated software quality standards.
+  \item Developing extensive research and development skills in algorithmic problem solving and verifiable computing systems.
+  \item Inculcating strong ethical values and engineering professionalism to serve society with integrity and technical excellence.
+\end{enumerate}
+
+% ── PEOs & POs ────────────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries PROGRAM EDUCATIONAL OBJECTIVES (PEOs)\par}
+\end{center}
+\vspace{4mm}
+\noindent\textbf{PEO1:} To make graduates proficient in utilizing the fundamental knowledge of various streams in engineering and technology.\\
+\textbf{PEO2:} To enrich graduates with core competencies necessary for applying computing technologies in the context of business enterprise and software verification.\\
+\textbf{PEO3:} To enable graduates to think logically and pursue lifelong learning to understand technical issues related to computing systems and provide optimal, verifiable solutions.\\
+\textbf{PEO4:} To enable graduates to develop software and hardware systems by understanding the importance of social, business, security, and environmental needs in context.
+
+\vspace{8mm}
+\begin{center}
+  {\large\bfseries PROGRAM OUTCOMES (POs)\par}
+\end{center}
+\vspace{2mm}
+\noindent\textbf{PO1. Engineering knowledge:} Apply the knowledge of mathematics, science, engineering fundamentals, and an engineering specialization to the solution of complex engineering problems.\\
+\textbf{PO2. Problem analysis:} Identify, formulate, review research literature, and analyze complex engineering problems reaching substantiated conclusions using first principles of mathematics, natural sciences, and engineering sciences.\\
+\textbf{PO3. Design/development of solutions:} Design solutions for complex engineering problems and design system components or processes that meet the specified needs with appropriate consideration for public health and safety, cultural, societal, and environmental factors.\\
+\textbf{PO4. Conduct investigations of complex problems:} Use research-based knowledge and methods including design of experiments, analysis and interpretation of data, and synthesis of information to provide valid conclusions.
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries PROGRAM OUTCOMES (POs) (CONTINUED)\par}
+\end{center}
+\vspace{4mm}
+\noindent\textbf{PO5. Modern tool usage:} Create, select, and apply appropriate techniques, resources, and modern engineering and IT tools including prediction and modeling to complex engineering activities with an understanding of limitations.\\
+\textbf{PO6. The engineer and society:} Apply reasoning informed by contextual knowledge to assess societal, health, safety, legal, and cultural issues and the consequent responsibilities relevant to professional engineering practice.\\
+\textbf{PO7. Environment and sustainability:} Understand the impact of professional engineering solutions in societal and environmental contexts, and demonstrate knowledge of and need for sustainable development.\\
+\textbf{PO8. Ethics:} Apply ethical principles and commit to professional ethics, responsibilities, and norms of engineering practice.\\
+\textbf{PO9. Individual and team work:} Function effectively as an individual, and as a member or leader in diverse teams, and in multidisciplinary settings.\\
+\textbf{PO10. Communication:} Communicate effectively on complex engineering activities with the engineering community and with society at large, such as comprehending and writing effective reports and design documentation, making effective presentations, and giving and receiving clear instructions.\\
+\textbf{PO11. Project management and finance:} Demonstrate knowledge and understanding of engineering and management principles and apply these to one's own work, as a member and leader in a team, to manage projects in multidisciplinary environments.\\
+\textbf{PO12. Life-long learning:} Recognize the need for, and have the preparation and ability to engage in independent and life-long learning in the broadest context of technological change.
+
+% ── PSOs & Mapping Table ──────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large\bfseries PROGRAM SPECIFIC OUTCOMES (PSOs)\par}
+\end{center}
+\vspace{4mm}
+\noindent\textbf{PSO1:} Apply mathematical and computing knowledge to identify and provide solutions for computing problems.\\
+\textbf{PSO2:} Design and develop computer programs and projects using current software technologies and intelligent code generation systems.\\
+\textbf{PSO3:} Apply standard engineering practice for software development to deliver quality, verified, and secure software products.
+
+\vspace{10mm}
+\begin{center}
+  {\large\bfseries Project Mapping to Program Specific Outcomes\par}
+\end{center}
+\vspace{4mm}
+\noindent
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{2.2cm}|p{4.2cm}|p{8.5cm}|}
+\hline
+\textbf{Outcome} & \textbf{Institutional Focus} & \textbf{Demonstrated Project Deliverable in ReCodeX} \\ \hline
+\textbf{PSO1} & Computing Foundations & Deterministic AST syntax analysis, heuristic Big-O complexity estimation, and multi-input execution verification harness. \\ \hline
+\textbf{PSO2} & Modern Software Tech & Full-stack reactive architecture using React 19, TypeScript, Vite 6, FastAPI asynchronous backend, and Monaco Editor. \\ \hline
+\textbf{PSO3} & Engineering Standards & Proof-Carrying Optimization (PCO) cryptographic SHA-256 evidence bundles, sandbox isolation, and 100\% regression test pass rate. \\ \hline
+\end{tabular}
+\caption*{Table: Departmental Outcome Alignment Matrix}
+\end{table}
+
+% ── Abstract (Page viii) ──────────────────────────────────────────────────────
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{8}
+\begin{center}
+  {\large\bfseries ABSTRACT\par}
+\end{center}
+\vspace{6mm}
+
+\noindent In contemporary software engineering, generative Large Language Models (LLMs) such as OpenAI Codex, Claude, and Llama are increasingly integrated into developer workflows to draft, refactor, and optimize source code. However, existing AI code assistants suffer from a profound architectural flaw: they generate code probabilistically without runtime verification. AI models routinely hallucinate non-existent APIs, introduce subtle logical regressions, produce degraded time or space complexity, and fail silent boundary test cases. Developers are left with the burden of manually reviewing and executing untrusted code, leading to software defects, silent runtime degradations, and security vulnerabilities.
+
+\noindent To resolve these critical challenges, this project presents \textbf{ReCodeX}, an AI-powered code optimization and verification platform designed around the engineering principle of \textit{verifying before trusting}. ReCodeX couples a high-performance reactive web client built with React 19, TypeScript, Vite 6, and Monaco Editor with an asynchronous Python FastAPI backend. The platform integrates Groq Llama 3 models for intelligent optimization proposals while ensuring that no candidate code is accepted blindly.
+
+\noindent The platform is engineered around three foundational innovations: (1) \textbf{Deterministic Abstract Syntax Tree (AST) \& Static Analysis}: Real-time syntax and pattern inspection detecting nested loop bottlenecks, unbuffered string concatenations, recursion depth risks, and unsafe standard library primitives prior to execution; (2) \textbf{Deterministic Green Diff Verification Engine}: A synchronized multi-input execution sandbox that executes both the original baseline code and the AI-generated candidate against identical test vectors, strictly verifying output equivalence and measuring runtime duration and memory deltas; and (3) \textbf{Proof-Carrying Optimization (PCO) \& Cryptographic Evidence Bundle}: A tamper-evident verification protocol that computes SHA-256 cryptographic digests of source implementations, records isolated sandbox execution telemetry, scrubs API credentials and environment secrets, and generates standalone HTML audit certificates and structured JSON proof records.
+
+\noindent Empirical validation of ReCodeX across 76 automated test suites (33 client Vitest tests and 43 server Pytest tests) demonstrates 100\% correctness, zero regression escapes, and deterministic sandbox timeout termination within 5.0 seconds. The project outcomes directly align with PO1, PO2, PO3, PO4, PO5, PO8, PO10, and PSO1, PSO2, PSO3.
+
+\vspace{8mm}
+\noindent\textbf{Keywords:} AI Code Optimization, Static Code Analysis, Green Diff Verification, Proof-Carrying Optimization, Monaco Editor, Judge0, FastAPI, React 19.
+
+% ── Table of Contents ─────────────────────────────────────────────────────────
+\newpage
+\begin{center}
+  {\large\bfseries TABLE OF CONTENTS\par}
+\end{center}
+\vspace{4mm}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}lX r@{}}
+\textbf{CHAPTER NO.} & \textbf{TITLE} & \textbf{PAGE NO.} \\[2mm]
+& ABSTRACT & viii \\
+& LIST OF FIGURES & xii \\
+& LIST OF ABBREVIATIONS & xiii \\[2mm]
+\textbf{1.} & \textbf{INTRODUCTION} & \textbf{1} \\
+& 1.1 BACKGROUND AND DOMAIN SIGNIFICANCE & 2 \\
+& 1.2 TECHNICAL MOTIVATION AND PROBLEM STATEMENT & 2 \\
+& 1.3 PROJECT OBJECTIVES & 3 \\
+& 1.4 ORGANIZATION OF THE REPORT & 3 \\[2mm]
+\textbf{2.} & \textbf{LITERATURE SURVEY} & \textbf{4} \\[2mm]
+\textbf{3.} & \textbf{SYSTEM ANALYSIS} & \textbf{7} \\
+& 3.1 EXISTING SYSTEM & 8 \\
+& 3.2 EXISTING SYSTEM DISADVANTAGES & 8 \\
+& 3.3 PROPOSED SYSTEM & 9 \\
+& 3.4 PROPOSED SYSTEM ADVANTAGES & 9 \\[2mm]
+\textbf{4.} & \textbf{SYSTEM SPECIFICATION} & \textbf{11} \\
+& 4.1 HARDWARE REQUIREMENTS & 12 \\
+& 4.2 SOFTWARE REQUIREMENTS & 12 \\
+& 4.3 ARCHITECTURAL INTEGRATION & 13 \\[2mm]
+\textbf{5.} & \textbf{IMPLEMENTATION} & \textbf{14} \\
+& 5.1 SYSTEM ARCHITECTURE & 15 \\
+& 5.2 MODULES USED & 16 \\
+& 5.3 MODULES DESCRIPTION & 16 \\
+& 5.3.1 Deterministic AST Static Analysis Engine & 16 \\
+& 5.3.2 Multi-Language Sandbox Execution Engine & 17 \\
+& 5.3.3 Groq AI Intelligent Candidate Generation & 18 \\
+& 5.3.4 Deterministic Green Diff Verification Harness & 19 \\
+& 5.3.5 Explainable Multi-Factor Green Score Algorithm & 20 \\
+& 5.3.6 Proof-Carrying Optimization Evidence Generator & 21 \\[2mm]
+\textbf{6.} & \textbf{SYSTEM DESIGN} & \textbf{22} \\
+& 6.1 INTRODUCTION & 23 \\
+& 6.2 CLASS DIAGRAM & 23 \\
+& 6.3 USE CASE DIAGRAM & 25 \\
+& 6.4 SEQUENCE DIAGRAM & 26 \\
+& 6.5 ACTIVITY DIAGRAM & 28 \\
+& 6.6 DATA FLOW DIAGRAM (DFD LEVEL 0 \& LEVEL 1) & 29 \\[2mm]
+\textbf{7.} & \textbf{SYSTEM TESTING} & \textbf{30} \\
+& 7.1 INTRODUCTION AND TEST ENVIRONMENT & 31 \\
+& 7.2 TESTING METHODOLOGIES & 31 \\
+& 7.3 TEST CASES AND EMPIRICAL VALIDATION & 32 \\
+& 7.4 EMPIRICAL RESULTS AND SYSTEM RELIABILITY METRICS & 33 \\[2mm]
+\textbf{8.} & \textbf{FEASIBILITY STUDY} & \textbf{34} \\
+& 8.1 FEASIBILITY ANALYSIS & 35 \\
+& 8.1.1 Technical Feasibility & 35 \\
+& 8.1.2 Economic Feasibility & 35 \\
+& 8.1.3 Operational Feasibility & 36 \\
+& 8.2 ENGINEERING METHODOLOGY AND AGILE DEVOPS & 36 \\[2mm]
+\textbf{9.} & \textbf{CONCLUSION AND FUTURE ENHANCEMENT} & \textbf{37} \\
+& 9.1 CONCLUSION & 38 \\
+& 9.2 PROPOSED FUTURE ENHANCEMENTS & 38 \\
+& 9.3 CONCLUDING REMARKS & 39 \\[2mm]
+\textbf{APPENDIX} & \textbf{SOURCE CODE \& SCREENSHOTS} & \textbf{40} \\
+& Listing 1: Sandbox Execution Service & 41 \\
+& Listing 2: Proof-Carrying Optimization Engine & 42 \\
+& Listing 3: AST Static Analysis Engine & 43 \\
+& Listing 4: Deterministic Diff Comparator & 44 \\
+& Appendix B: Screenshots of System Interfaces & 45 \\
+& \textbf{REFERENCES} & \textbf{48} \\
+& \textbf{BIBLIOGRAPHY} & \textbf{49} \\
+\end{tabularx}
+
+% ── List of Figures ───────────────────────────────────────────────────────────
+\newpage
+\begin{center}
+  {\large\bfseries LIST OF FIGURES\par}
+\end{center}
+\vspace{4mm}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}lX r@{}}
+\textbf{FIGURE NO.} & \textbf{TITLE} & \textbf{PAGE NO.} \\[2mm]
+5.1 & RECODEX SYSTEM ARCHITECTURE DIAGRAM & 15 \\
+6.1 & CLASS DIAGRAM & 24 \\
+6.2 & USE CASE DIAGRAM & 26 \\
+6.3 & SEQUENCE DIAGRAM (VERIFY \& COMPARE TRANSACTION) & 27 \\
+6.4 & ACTIVITY DIAGRAM (VERIFICATION \& CERTIFICATION FSM) & 28 \\
+6.5 & DATA FLOW DIAGRAM (DFD LEVEL 0 \& LEVEL 1) & 29 \\
+B.1 & RECODEX LANDING PAGE WITH HEXAGON TECH LOGO & 45 \\
+B.2 & RECODEX CORE ARCHITECTURAL FEATURES SHOWCASE & 45 \\
+B.3 & MONACO CODE PLAYGROUND AND MULTI-LANGUAGE RUNNER & 46 \\
+B.4 & SANDBOX EXECUTION OUTPUT WITH STDIN STREAM BUFFER & 46 \\
+B.5 & AST STATIC ANALYSIS FINDINGS AND GREEN SCORE BREAKDOWN & 47 \\
+B.6 & GREEN DIFF DUAL-MONACO COMPARISON \& VERIFICATION & 47 \\
+B.7 & PROOF REPORT CERTIFICATE WITH SHA-256 EVIDENCE & 48 \\
+B.8 & BENCHMARK STATISTICAL DISTRIBUTION \& LATENCY CHARTS & 48 \\
+B.9 & SYSTEM SETTINGS AND EXECUTION PROVIDER VERIFICATION & 49 \\
+\end{tabularx}
+
+% ── List of Abbreviations ─────────────────────────────────────────────────────
+\newpage
+\begin{center}
+  {\large\bfseries LIST OF ABBREVIATIONS\par}
+\end{center}
+\vspace{4mm}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\textbf{S.NO.} & \textbf{ABBR.} & \textbf{EXPANSION} \\[2mm]
+1. & AST & Abstract Syntax Tree \\
+2. & PCO & Proof-Carrying Optimization \\
+3. & LLM & Large Language Model \\
+4. & API & Application Programming Interface \\
+5. & REST & Representational State Transfer \\
+6. & SPA & Single-Page Application \\
+7. & DOM & Document Object Model \\
+8. & JSON & JavaScript Object Notation \\
+9. & SHA & Secure Hash Algorithm (SHA-256) \\
+10. & DFD & Data Flow Diagram \\
+11. & FSM & Finite State Machine \\
+12. & IDE & Integrated Development Environment \\
+13. & CPU & Central Processing Unit \\
+14. & RAM & Random Access Memory \\
+15. & I/O & Input / Output \\
+16. & CORS & Cross-Origin Resource Sharing \\
+17. & HTTP & Hypertext Transfer Protocol \\
+18. & HTTPS & Hypertext Transfer Protocol Secure \\
+19. & CI/CD & Continuous Integration / Continuous Deployment \\
+20. & UI/UX & User Interface / User Experience \\
+\end{tabularx}
